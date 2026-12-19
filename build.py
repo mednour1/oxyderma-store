@@ -277,7 +277,7 @@ def landing(sku="foots-deodorizer"):
 </div></section>
 
 <section class="s"><div class="wrap split">
-<figure class="reveal"><img src="{pre}img/lp-solution.webp" alt="{E(p["name"])}" loading="lazy" width="1080" height="1350"></figure>
+<figure class="reveal vid"><video src="{pre}img/lp-hero.mp4" poster="{pre}img/lp-hero-poster.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="1280" aria-label="{E(p["name"])}"></video></figure>
 <div>
 <span class="hud">The solution</span><h2>رجلين فريش ومرتاحين</h2>
 <p style="color:#c4cbf2">{E(p["intro"])}</p>

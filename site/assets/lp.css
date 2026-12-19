@@ -37,3 +37,5 @@
 .stepcards p{margin:2px 0 0;color:var(--mut);font-size:15px}
 @media(max-width:760px){.stepcards{grid-template-columns:1fr}.stepcards img,.stepph{aspect-ratio:4/5}}
 .pain img,.stepcards img,.split figure img,.lp-hero .core img{height:auto}
+.split figure.vid{max-width:420px;margin-inline:auto;border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px rgba(46,240,196,.35),0 30px 80px -20px rgba(35,55,214,.7)}
+.split figure.vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#04061a}
