@@ -288,7 +288,7 @@ def landing(sku="foots-deodorizer"):
 
 <section class="s"><div class="wrap">
 <span class="hud">Protocol</span><h2>كيفاش كيتستعمل؟</h2>
-<figure class="tuto reveal"><video src="{pre}img/lp-tuto.mp4" poster="{pre}img/lp-tuto-poster.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="1280" aria-label="طريقة استعمال البخاخ"></video></figure>
+<figure class="tuto reveal"><video src="{pre}img/lp-tuto.mp4" poster="{pre}img/lp-tuto-poster.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="1280" aria-label="طريقة استعمال البخاخ"></video><button type="button" class="snd" onclick="var v=this.previousElementSibling;v.muted=!v.muted;if(!v.muted)v.currentTime=0,v.play();this.classList.toggle('on',!v.muted);this.textContent=v.muted?'🔇 شعل الصوت':'🔊 الصوت خدام'">🔇 شعل الصوت</button></figure>
 <div class="stepcards">{"".join(f'<div class="reveal">{f"<img src=\"{pre}img/{im}\" alt=\"{E(a)}\" loading=\"lazy\" width=\"1080\" height=\"1350\">" if im else "<div class=\"stepph\"><span>01</span></div>"}<span><i>0{i+1}</i><b>{E(a)}</b><p>{E(b)}</p></span></div>' for i,(im,a,b) in enumerate(steps))}</div>
 <p style="text-align:center;margin-top:26px"><a class="btn" href="#order">بغيتو دابا</a></p>
 </div></section>
