@@ -1,6 +1,6 @@
 // Google Apps Script — paste into Extensions > Apps Script of your SpaceSeller order sheet.
 // Deploy > New deployment > Web app > Execute as: Me, Access: Anyone. Copy the URL into Cloudflare (SHEET_WEBHOOK_URL).
-const SECRET = 'CHANGE-ME-LONG-RANDOM';   // same value as SHEET_SECRET in Cloudflare
+const SECRET = 'SET-IN-APPS-SCRIPT-ONLY';   // same value as SHEET_SECRET in Cloudflare
 const SHEET_NAME = 'Orders';             // tab name from the SpaceSeller template
 
 function doPost(e) {
@@ -8,7 +8,7 @@ function doPost(e) {
   if (d.secret !== SECRET) return out({ ok: false });
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
-    const sh = SpreadsheetApp.getActive().getSheetByName(SHEET_NAME);
+    const sh = ensureSheet();
     // skip duplicate: same phone + sku in the last 30 minutes
     const last = sh.getLastRow();
     if (last > 1) {
@@ -28,3 +28,12 @@ function parseDate(v) {
   return m ? new Date(m[3], m[2] - 1, m[1], m[4], m[5], m[6]) : new Date(0);
 }
 function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+
+function ensureSheet() {
+  const ss = SpreadsheetApp.openById('1IhL8FUP-NlCIcIswOMHdOhz4ZkIV2ULoTLUsaHFQWDk');
+  let sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh) { sh = ss.getSheets()[0]; sh.setName(SHEET_NAME); }
+  if (sh.getLastRow() === 0) { sh.appendRow(['date_order','full_name','phone','address','sku','qte','price','note','delivery_note']); sh.setFrozenRows(1); }
+  return sh;
+}
+function setup() { ensureSheet(); }
