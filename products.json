@@ -1,0 +1,166 @@
+[
+ {
+  "sku": "deodorant",
+  "name": "كريم مزيل العرق",
+  "category": "كريمات",
+  "cost": 46,
+  "price": 249,
+  "landing": true,
+  "image": "https://drop.spaceseller.ma/media/15492/fx9NehQyujtBodcoFRVCX2G6YfmmBvZuDwUsdmuE.webp",
+  "offers": [
+   {
+    "qty": 1,
+    "price": 249
+   },
+   {
+    "qty": 2,
+    "price": 349
+   },
+   {
+    "qty": 3,
+    "price": 449
+   }
+  ]
+ },
+ {
+  "sku": "anti-transpirant",
+  "name": "مكمل مضاد للتعرق 30 كبسولة",
+  "category": "مكملات غذائية",
+  "cost": 42,
+  "price": 249,
+  "landing": true,
+  "image": "https://drop.spaceseller.ma/media/17140/CHOsOeQnj2xxWgMQRGxXWp4QkNtv5A8zKNzV1ule.webp",
+  "offers": [
+   {
+    "qty": 1,
+    "price": 249
+   },
+   {
+    "qty": 2,
+    "price": 349
+   },
+   {
+    "qty": 3,
+    "price": 449
+   }
+  ]
+ },
+ {
+  "sku": "foots-deodorizer",
+  "name": "رشاش إزالة عرق و رائحة القدمين 60مل",
+  "category": "زيوت",
+  "cost": 48,
+  "price": 249,
+  "landing": true,
+  "image": "https://drop.spaceseller.ma/media/15669/SamVyVu6Y0qaijvSEqh1ZVI2fNvkP2cDUyTMt8jd.webp",
+  "offers": [
+   {
+    "qty": 1,
+    "price": 249
+   },
+   {
+    "qty": 2,
+    "price": 349
+   },
+   {
+    "qty": 3,
+    "price": 449
+   }
+  ]
+ },
+ {
+  "sku": "fresh-breath",
+  "name": "خلاصة طبيعية للتخلص من رائحة الفم الكريهة",
+  "category": "زيوت",
+  "cost": 41,
+  "price": 199,
+  "landing": false,
+  "image": "https://drop.spaceseller.ma/media/16430/EL92HJizmP5t9xwHWN3xylWK2Lg7ZTEsa8cN4Gqu.webp",
+  "offers": [
+   {
+    "qty": 1,
+    "price": 199
+   },
+   {
+    "qty": 2,
+    "price": 299
+   }
+  ]
+ },
+ {
+  "sku": "mint-mouth",
+  "name": "رشاش لعلاج اللثة ورائحة الفم بنكهة النعناع 60مل",
+  "category": "زيوت",
+  "cost": 39,
+  "price": 199,
+  "landing": false,
+  "image": "https://drop.spaceseller.ma/media/17198/RnL3d7Ifuw0wYHeuYSVl2x5tGI8sOrtiS2cJTJQy.webp",
+  "offers": [
+   {
+    "qty": 1,
+    "price": 199
+   },
+   {
+    "qty": 2,
+    "price": 299
+   }
+  ]
+ },
+ {
+  "sku": "acne-corps",
+  "name": "رشاش حب الشباب في الجسم 100مل",
+  "category": "زيوت",
+  "cost": 52,
+  "price": 199,
+  "landing": false,
+  "image": "https://drop.spaceseller.ma/media/16431/PIOqoMIwBS90ghZ6MUUeM7YR2a52rMik2kyEhjpT.webp",
+  "offers": [
+   {
+    "qty": 1,
+    "price": 199
+   },
+   {
+    "qty": 2,
+    "price": 299
+   }
+  ]
+ },
+ {
+  "sku": "anti-douleur",
+  "name": "رشاش مسكن للألام 60مل",
+  "category": "زيوت",
+  "cost": 42,
+  "price": 199,
+  "landing": false,
+  "image": "https://drop.spaceseller.ma/media/17162/iodD8vWOqxtrKBqr9hAzjYJzNegInyrJwFoKkRvU.webp",
+  "offers": [
+   {
+    "qty": 1,
+    "price": 199
+   },
+   {
+    "qty": 2,
+    "price": 299
+   }
+  ]
+ },
+ {
+  "sku": "anti-friction",
+  "name": "كريم الحكة والتسلخات بين الفخدين",
+  "category": "كريمات",
+  "cost": 41,
+  "price": 199,
+  "landing": false,
+  "image": "https://drop.spaceseller.ma/media/15484/cBblgf1h4WjqU9xfuPrmFFd8AEmx2gAZvgRPqufX.webp",
+  "offers": [
+   {
+    "qty": 1,
+    "price": 199
+   },
+   {
+    "qty": 2,
+    "price": 299
+   }
+  ]
+ }
+]
