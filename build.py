@@ -48,18 +48,18 @@ def head(title, desc, pre, canon, og_img=None, jsonld=None, lp=False):
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="bar">التوصيل <b>مجاني</b> لجميع المدن · الدفع عند الاستلام</div>
 <header class="top"><div class="wrap">
-<a href="{pre}index.html" aria-label="Oxyderma"><img src="{pre}img/logo-white.png" alt="Oxyderma" width="160" height="38"></a>
-{'<nav><a class="cta" href="#order">اطلب دابا</a></nav>' if lp else f'<nav><a href="{pre}index.html#products">المنتجات</a><a href="{pre}index.html#faq">أسئلة</a><a class="cta" href="{pre}index.html#products">اطلب دابا</a></nav>'}
+<a href="/" aria-label="Oxyderma"><img src="{pre}img/logo-white.png" alt="Oxyderma" width="160" height="38"></a>
+{'<nav><a class="cta" href="#order">اطلب دابا</a></nav>' if lp else f'<nav><a href="/#products">المنتجات</a><a href="/#faq">أسئلة</a><a class="cta" href="/#products">اطلب دابا</a></nav>'}
 </div></header>
 """
 
 def foot(pre):
-    links = "".join(f'<a href="{pre}products/{p["slug"]}.html">{E(p["name"])}</a>' for p in list(prods())[:5])
+    links = "".join(f'<a href="/products/{p["slug"]}">{E(p["name"])}</a>' for p in list(prods())[:5])
     wa = f'<a href="https://wa.me/{WHATSAPP}">واتساب</a>' if WHATSAPP else ""
     return f"""<footer><div class="wrap">
 <div><img src="{pre}img/logo-white.png" alt="Oxyderma"><p>منتجات العناية بالجسم، مختارة بعناية وكتوصلك حتى لباب الدار. الدفع عند الاستلام.</p></div>
 <div><h4>المنتجات</h4>{links}</div>
-<div><h4>معلومات</h4><a href="{pre}index.html#faq">أسئلة متكررة</a><a href="{pre}index.html#how">كيفاش كنطلب؟</a><a href="{pre}lp/spray-odeur-pieds.html">عرض بخاخ الرجلين</a>{wa}</div>
+<div><h4>معلومات</h4><a href="/#faq">أسئلة متكررة</a><a href="/#how">كيفاش كنطلب؟</a><a href="/lp/spray-odeur-pieds">عرض بخاخ الرجلين</a>{wa}</div>
 <div class="cp">© 2026 Oxyderma · Votre bien-être, notre priorité.</div>
 </div></footer>
 """
@@ -72,7 +72,7 @@ def visual(p, pre, cls=""):
 def card(p, pre):
     badge = '<span class="badge">الأكثر طلبًا</span>' if p["landing"] else ""
     off = '<span>جوج بثمن أقل</span>' if len(p["offers"]) > 1 else ""
-    return f"""<a class="card" href="{pre}products/{p["slug"]}.html">
+    return f"""<a class="card" href="/products/{p["slug"]}">
 <div class="pic">{visual(p, pre)}{badge}</div>
 <div class="bd"><h3>{E(p["name"])}</h3><small>{E(p["tag"])}</small><div class="pr">{p["price"]} درهم {off}</div></div></a>"""
 
@@ -177,7 +177,7 @@ def product(p):
     h = head(f"{p['name']} — Oxyderma", f"{p['tag']}. {p['intro'][:110]}", pre, url, imgs[0] if imgs else None, ld)
     pts = ["الدفع عند الاستلام", "توصيل مجاني لجميع المدن", p["benefits"][0][0]]
     body = f"""
-<div class="wrap"><div class="crumb"><a href="{pre}index.html">الرئيسية</a> › <a href="{pre}index.html#products">المنتجات</a> › {E(p["name"])}</div>
+<div class="wrap"><div class="crumb"><a href="/">الرئيسية</a> › <a href="/#products">المنتجات</a> › {E(p["name"])}</div>
 <div class="pp">
 <div class="gal"><div class="main">{gal}</div>{th}</div>
 <div class="info">
