@@ -287,7 +287,8 @@ def landing(sku="foots-deodorizer"):
 </div></section>
 
 <section class="s"><div class="wrap">
-<span class="hud">Protocol</span><h2>كيفاش كيتستعمل؟ 3 خطوات</h2>
+<span class="hud">Protocol</span><h2>كيفاش كيتستعمل؟</h2>
+<figure class="tuto reveal"><video src="{pre}img/lp-tuto.mp4" poster="{pre}img/lp-tuto-poster.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="1280" aria-label="طريقة استعمال البخاخ"></video></figure>
 <div class="stepcards">{"".join(f'<div class="reveal">{f"<img src=\"{pre}img/{im}\" alt=\"{E(a)}\" loading=\"lazy\" width=\"1080\" height=\"1350\">" if im else "<div class=\"stepph\"><span>01</span></div>"}<span><i>0{i+1}</i><b>{E(a)}</b><p>{E(b)}</p></span></div>' for i,(im,a,b) in enumerate(steps))}</div>
 <p style="text-align:center;margin-top:26px"><a class="btn" href="#order">بغيتو دابا</a></p>
 </div></section>
