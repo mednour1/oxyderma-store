@@ -152,6 +152,18 @@ MODAL = """<div class="modal" role="dialog" aria-modal="true" aria-labelledby="m
 <button class="btn" type="button" style="margin-top:12px">مزيان</button>
 </div></div>"""
 
+def details(p):
+    parts = ""
+    if p.get("ingredients"):
+        rows = "".join(f"<tr><td>{E(a)}</td><td>{E(q)}</td></tr>" for a, q in p["ingredients"])
+        parts += f'<div class="dcard"><h3>المكونات</h3><table class="ing">{rows}</table></div>'
+    if p.get("warnings"):
+        parts += '<div class="dcard"><h3>احتياطات</h3><ul>' + "".join(f"<li>{E(w)}</li>" for w in p["warnings"]) + "</ul>"
+        if p.get("storage"): parts += f'<p class="stor">{E(p["storage"])}</p>'
+        parts += "</div>"
+    if not parts: return ""
+    return f'<section class="s"><div class="wrap"><span class="hud">Info</span><h2>معلومات المنتج</h2><div class="dgrid">{parts}</div></div></section>'
+
 def product(p):
     pre = "../"
     url = f"/products/{p['slug']}"
@@ -201,6 +213,7 @@ def product(p):
 <ol class="steps">{"".join(f"<li>{E(x)}</li>" for x in p["how"])}</ol>
 </div></section>
 
+{details(p)}
 <section class="s"><div class="wrap" style="max-width:820px">
 <h2>أسئلة متكررة</h2>{faq_html(p["faq"] + FAQ_STORE[:3])}
 <p style="text-align:center;margin-top:24px"><a class="btn" href="#order">اطلب دابا</a></p>
@@ -234,25 +247,25 @@ def landing(sku="foots-deodorizer"):
              ("lp-work.webp", "من بعد الخدمة", "نهار طويل فالصباط، والريحة كتبان غير تحلو."),
              ("lp-sneakers.webp", "الصباط كيشد الريحة", "واخا تغسل رجليك، الصباط كيرجعها ليك.")]
     steps = [("lp-dry.webp", "غسل ونشف", "غسل رجليك ونشفهم مزيان، حتى بين الصوابع."),
-             ("lp-foot.webp", "بخ على الرجلين", "بخة ولا جوج على الرجلين نقيين ونشاف، فالصباح ولا قبل ما تخرج."),
-             ("lp-shoe.webp", "وحتى فالصباط", "بخ داخل الصباط باش تبقى الريحة نقية طول النهار.")]
+             ("lp-foot.webp", "بخ على الرجلين", "بخ بالتساوي على الرجلين وهوما نقيين وناشفين."),
+             ("lp-shoe.webp", "خليه ينشف", "خلي البخاخ ينشف قبل ما تلبس الصباط، وعاود كل نهار.")]
     feats = [("MINT", "النعناع", "انتعاش وبرودة من أول بخة."),
-             ("ZINC", "الزنك", "كيحارب البكتيريا اللي كتسبب الريحة."),
-             ("24H", "حماية طول النهار", "بخة فالصباح كتكفيك حتى للعشية.")]
+             ("ZINC", "الزنك", "كيعاون يقلل البكتيريا اللي كتسبب الريحة."),
+             ("SKIN", "كيرطب الجلد", "كيعاون يخلي الرجلين مرطبين ونعام.")]
     body = f"""
 <section class="hero lp-hero"><div class="wrap">
 <div>
 <span class="hud">Oxyderma · Spray anti-odeurs pieds</span>
-<h1>ودّع ريحة الرجلين <span class="glow">من أول بخة</span></h1>
+<h1>ودّع ريحة الرجلين <span class="glow">وحيد الصباط مرتاح</span></h1>
 <p class="lead">بخاخ بالنعناع والزنك كيعطيك رجلين فريش طول النهار. حيد الصباط فين ما بغيتي وانت مرتاح.</p>
 <div class="price-line"><b>{o[0]["price"]} DH</b><span>· جوج بـ{o[1]["price"]} درهم</span></div>
 <div class="acts"><a class="btn" href="#order">اطلب دابا · الدفع عند الاستلام</a></div>
-<div class="stats"><div><b>24H</b><span>حماية</span></div><div><b>60ML</b><span>كيكفي تقريبًا شهر</span></div><div><b>0 DH</b><span>قبل الاستلام</span></div></div>
+<div class="stats"><div><b>2%</b><span>مستخلص النعناع</span></div><div><b>60ML</b><span>عبوة عملية</span></div><div><b>0 DH</b><span>قبل الاستلام</span></div></div>
 </div>
 <div class="stage" aria-hidden="true">
 <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
 <div class="core"><img src="{pre}img/lp-hero.webp" alt="" width="750" height="938"></div><div class="scan"></div>
-<div class="chip c1"><span class="hud">Protection</span>24 ساعة</div>
+<div class="chip c1"><span class="hud">Freshness</span>طول النهار</div>
 <div class="chip c2"><span class="hud">Formula</span>نعناع + زنك</div>
 <div class="chip c3"><span class="hud">Delivery</span>مجاني · الدفع عند الاستلام</div>
 </div>
@@ -266,10 +279,10 @@ def landing(sku="foots-deodorizer"):
 <section class="s"><div class="wrap split">
 <figure class="reveal"><img src="{pre}img/lp-solution.webp" alt="{E(p["name"])}" loading="lazy" width="750" height="938"></figure>
 <div>
-<span class="hud">The solution</span><h2>بخة فالصباح، وتنسى الريحة</h2>
+<span class="hud">The solution</span><h2>رجلين فريش ومرتاحين</h2>
 <p style="color:#c4cbf2">{E(p["intro"])}</p>
 <div class="feat">{"".join(f'<div><span class="ic">{c}</span><div><b>{E(a)}</b><p>{E(b)}</p></div></div>' for c,a,b in feats)}</div>
-<div class="lab"><span>مصنوع فمختبر معتمد</span><span>ISO 22000</span><span>للرجال والعيالات</span></div>
+<div class="lab"><span>صنع فالمغرب</span><span>منتوج تجميلي</span><span>للرجال والعيالات</span></div>
 </div>
 </div></section>
 

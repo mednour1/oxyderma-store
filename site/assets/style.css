@@ -224,3 +224,11 @@ footer .cp{grid-column:1/-1;border-top:1px solid var(--edge);padding-top:16px;fo
 .modal .sum{background:rgba(4,6,26,.6);border-radius:12px;padding:12px;margin:14px 0;font-weight:700}
 .note{font-size:13px;color:var(--mut)}
 .offer .p,.lp-hero .price-line b,.sticky b{direction:ltr;unicode-bidi:isolate}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:18px}
+.dcard{background:rgba(255,255,255,.04);border:1px solid rgba(46,240,196,.18);border-radius:18px;padding:22px}
+.dcard h3{margin:0 0 12px;color:#2ef0c4;font-size:1.1rem}
+.dcard ul{margin:0;padding-inline-start:20px;color:#c4cbf2;line-height:1.9}
+.ing{width:100%;border-collapse:collapse;color:#c4cbf2}
+.ing td{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ing td:last-child{text-align:left;direction:ltr;color:#fff;white-space:nowrap}
+.stor{margin:14px 0 0;color:#8f98c9;font-size:.92rem}
