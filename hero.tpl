@@ -3,7 +3,7 @@
 <span class="hud">Oxyderma · Body care lab</span>
 <h1>عناية بالجسم من <span class="glow">المستقبل</span>، كتعطيك الثقة طول النهار</h1>
 <p class="lead">منتجات بسيطة وفعالة للانتعاش والراحة. كتطلب فدقيقة، كيوصلك حتى لباب الدار، وكتخلص ملي توصلك.</p>
-<div class="acts"><a class="btn" href="products/{hs}.html">اكتشف بخاخ الرجلين</a><a class="btn ghost" href="#products">كل المنتجات</a></div>
+<div class="acts"><a class="btn" href="/products/{hs}">اكتشف بخاخ الرجلين</a><a class="btn ghost" href="#products">كل المنتجات</a></div>
 <div class="stats"><div><b>24H</b><span>حماية من الريحة</span></div><div><b>0 DH</b><span>قبل الاستلام</span></div><div><b>100%</b><span>توصيل لجميع المدن</span></div></div>
 </div>
 <div class="stage" aria-hidden="true">
