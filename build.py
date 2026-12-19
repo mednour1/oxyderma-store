@@ -264,7 +264,7 @@ def landing(sku="foots-deodorizer"):
 </div>
 <div class="stage" aria-hidden="true">
 <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
-<div class="core"><img src="{pre}img/lp-hero.webp" alt="" width="750" height="938"></div><div class="scan"></div>
+<div class="core"><img src="{pre}img/lp-hero.webp" alt="" width="1080" height="1350"></div><div class="scan"></div>
 <div class="chip c1"><span class="hud">Freshness</span>طول النهار</div>
 <div class="chip c2"><span class="hud">Formula</span>نعناع + زنك</div>
 <div class="chip c3"><span class="hud">Delivery</span>مجاني · الدفع عند الاستلام</div>
@@ -273,11 +273,11 @@ def landing(sku="foots-deodorizer"):
 
 <section class="s"><div class="wrap">
 <span class="hud">The problem</span><h2>واش عمرك تحشمتي تحيد الصباط؟</h2>
-<div class="pain">{"".join(f'<div class="reveal"><img src="{pre}img/{im}" alt="{E(a)}" loading="lazy" width="900" height="506"><span><i>0{i+1}</i><b>{E(a)}</b><p>{E(b)}</p></span></div>' for i,(im,a,b) in enumerate(pains))}</div>
+<div class="pain">{"".join(f'<div class="reveal"><img src="{pre}img/{im}" alt="{E(a)}" loading="lazy" width="1080" height="1350"><span><i>0{i+1}</i><b>{E(a)}</b><p>{E(b)}</p></span></div>' for i,(im,a,b) in enumerate(pains))}</div>
 </div></section>
 
 <section class="s"><div class="wrap split">
-<figure class="reveal"><img src="{pre}img/lp-solution.webp" alt="{E(p["name"])}" loading="lazy" width="750" height="938"></figure>
+<figure class="reveal"><img src="{pre}img/lp-solution.webp" alt="{E(p["name"])}" loading="lazy" width="1080" height="1350"></figure>
 <div>
 <span class="hud">The solution</span><h2>رجلين فريش ومرتاحين</h2>
 <p style="color:#c4cbf2">{E(p["intro"])}</p>
@@ -288,7 +288,7 @@ def landing(sku="foots-deodorizer"):
 
 <section class="s"><div class="wrap">
 <span class="hud">Protocol</span><h2>كيفاش كيتستعمل؟ 3 خطوات</h2>
-<div class="stepcards">{"".join(f'<div class="reveal">{f"<img src=\"{pre}img/{im}\" alt=\"{E(a)}\" loading=\"lazy\" width=\"750\" height=\"938\">" if im else "<div class=\"stepph\"><span>01</span></div>"}<span><i>0{i+1}</i><b>{E(a)}</b><p>{E(b)}</p></span></div>' for i,(im,a,b) in enumerate(steps))}</div>
+<div class="stepcards">{"".join(f'<div class="reveal">{f"<img src=\"{pre}img/{im}\" alt=\"{E(a)}\" loading=\"lazy\" width=\"1080\" height=\"1350\">" if im else "<div class=\"stepph\"><span>01</span></div>"}<span><i>0{i+1}</i><b>{E(a)}</b><p>{E(b)}</p></span></div>' for i,(im,a,b) in enumerate(steps))}</div>
 <p style="text-align:center;margin-top:26px"><a class="btn" href="#order">بغيتو دابا</a></p>
 </div></section>
 
