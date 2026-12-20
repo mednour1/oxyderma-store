@@ -82,12 +82,44 @@
       choices([{ t: '🛍️ شوف المنتجات', go: listProducts }, { t: '↩︎ رجوع', go: menu }]);
     });
   }
-  function open() {
-    panel.hidden = false; root.classList.add('open'); var d = fab.querySelector('.dot'); if (d) d.remove(); root.classList.remove('nudge');
-    if (!started) { started = true; say(['مرحبا بيك 👋', here ? 'شفتك كتشوف <b>' + esc(P[here].name) + '</b>. أي سؤال عندك، أنا هنا نعاونك.' : 'أي حاجة احتاجيتيها، أنا هنا نعاونك تختار المنتوج اللي يناسبك.'], menu); }
+  function open(action) {
+    panel.hidden = false; root.classList.add('open'); hideTeaser(true);
+    var d = fab.querySelector('.dot'); if (d) d.remove();
+    if (!started) {
+      started = true;
+      say(['مرحبا بيك 👋', here ? 'شفتك كتشوف <b>' + esc(P[here].name) + '</b>. أي سؤال عندك، أنا هنا نعاونك.' : 'أي حاجة احتاجيتيها، أنا هنا نعاونك تختار المنتوج اللي يناسبك.'], function () {
+        if (action) { user(action.label); action.go(); } else menu();
+      });
+    } else if (action) { user(action.label); action.go(); }
   }
   function close() { panel.hidden = true; root.classList.remove('open'); }
   fab.addEventListener('click', function () { panel.hidden ? open() : close(); });
   root.querySelector('.oxbot-x').addEventListener('click', close);
-  setTimeout(function () { if (!started) root.classList.add('nudge'); }, 9000);
+
+  /* Teaser bubble: rotating messages next to the button */
+  var tips = [
+    { t: 'مرحبا 👋 محتاج مساعدة تختار المنتوج اللي يناسبك؟', label: '🧭 عاوني نختار', go: pickProblem },
+    { t: '🛍️ شوف المنتجات ديالنا وشنو كيدير كل واحد', label: '🛍️ شوف المنتجات', go: listProducts },
+    { t: '🚚 التوصيل فابور والخلاص عند الاستلام', label: '🚚 التوصيل والخلاص', go: delivery }
+  ];
+  if (here) tips.unshift({ t: 'عندك شي سؤال على ' + P[here].name + '؟ 💬', label: '💬 سول على ' + P[here].name, go: function () { product(here); } });
+  var teaser = document.createElement('div'); teaser.className = 'oxbot-teaser'; teaser.hidden = true;
+  teaser.innerHTML = '<button class="tx" aria-label="سد">×</button><span class="tt"></span>';
+  root.appendChild(teaser);
+  var tt = teaser.querySelector('.tt'), ti = 0, timer = null, dismissed = false;
+  try { dismissed = sessionStorage.getItem('oxbot_tz') === '1'; } catch (e) {}
+  function showTip() { tt.classList.remove('in'); void tt.offsetWidth; tt.textContent = tips[ti].t; tt.classList.add('in'); }
+  function hideTeaser(forever) {
+    teaser.hidden = true; clearInterval(timer);
+    if (forever) { dismissed = true; try { sessionStorage.setItem('oxbot_tz', '1'); } catch (e) {} }
+  }
+  teaser.addEventListener('click', function (e) {
+    if (e.target.classList.contains('tx')) { hideTeaser(true); return; }
+    open(tips[ti]);
+  });
+  setTimeout(function () {
+    if (dismissed || started) return;
+    teaser.hidden = false; root.classList.add('nudge'); showTip();
+    timer = setInterval(function () { ti = (ti + 1) % tips.length; showTip(); }, 4500);
+  }, 4000);
 })();

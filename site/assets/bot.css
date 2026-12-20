@@ -24,3 +24,11 @@
 .oxbot .opt.main{background:#2ef0c4;color:#04061a;border-color:#2ef0c4}
 @media (min-width:900px){.oxbot{bottom:24px}}
 @media (prefers-reduced-motion:reduce){.oxbot *{animation:none!important}}
+.oxbot-teaser{position:absolute;left:0;bottom:70px;width:max-content;max-width:min(270px,calc(100vw - 40px));background:#fff;color:#0b0e2a;border-radius:16px 16px 16px 4px;padding:11px 14px 11px 34px;font:700 14px/1.6 Cairo,sans-serif;box-shadow:0 14px 34px -10px rgba(0,0,0,.6),0 0 0 2px rgba(46,240,196,.6);cursor:pointer;animation:oxpop .35s ease-out}
+.oxbot-teaser[hidden]{display:none}
+.oxbot-teaser .tx{position:absolute;left:6px;top:6px;width:22px;height:22px;border:0;border-radius:50%;background:#eef0f7;color:#555;font-size:15px;line-height:1;cursor:pointer}
+.oxbot-teaser .tt{display:block}
+.oxbot-teaser .tt.in{animation:oxfade .4s ease-out}
+.oxbot.open .oxbot-teaser{display:none}
+@keyframes oxpop{from{opacity:0;transform:translateY(8px) scale(.95)}}
+@keyframes oxfade{from{opacity:0;transform:translateY(4px)}}
