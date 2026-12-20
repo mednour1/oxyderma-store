@@ -12,6 +12,7 @@ WHATSAPP = ""  # e.g. "2126XXXXXXXX" — empty hides the button
 data = {p["sku"]: p for p in json.load(open(os.path.join(ROOT, "products.json")))}
 E = html.escape
 import hashlib
+ASSETV = hashlib.md5(open("site/assets/style.css","rb").read()+open("site/assets/lp.css","rb").read()).hexdigest()[:8]
 BOTV = hashlib.md5(open(os.path.join(OUT if "OUT" in dir() else "site","assets","bot.js"),"rb").read()+open(os.path.join("site","assets","bot.css"),"rb").read()).hexdigest()[:8]
 
 def prods():
@@ -41,7 +42,7 @@ def head(title, desc, pre, canon, og_img=None, jsonld=None, lp=False):
 <meta name="theme-color" content="#04061a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@500;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{pre}assets/style.css">{f'<link rel="stylesheet" href="{pre}assets/lp.css"><meta name="robots" content="noindex">' if lp else ""}
+<link rel="stylesheet" href="{pre}assets/style.css?v={ASSETV}">{f'<link rel="stylesheet" href="{pre}assets/lp.css?v={ASSETV}"><meta name="robots" content="noindex">' if lp else ""}
 <link rel="stylesheet" href="{pre}assets/bot.css?v={BOTV}">
 <script src="{pre}assets/config.js"></script>
 <script src="{pre}assets/pixels.js"></script>

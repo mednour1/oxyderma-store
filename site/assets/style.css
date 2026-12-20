@@ -232,3 +232,16 @@ footer .cp{grid-column:1/-1;border-top:1px solid var(--edge);padding-top:16px;fo
 .ing td{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
 .ing td:last-child{text-align:left;direction:ltr;color:#fff;white-space:nowrap}
 .stor{margin:14px 0 0;color:#8f98c9;font-size:.92rem}
+
+/* hero trio: pack products floating in the circle */
+.stage .core{background:radial-gradient(circle at 50% 45%,rgba(46,240,196,.16),rgba(35,55,214,.35) 55%,rgba(4,6,26,.9) 100%)}
+.stage .trio{position:absolute;inset:12% 10% 14%;pointer-events:none}
+.stage .trio .p{position:absolute;bottom:0;margin:0;animation:hover 6s ease-in-out infinite}
+.stage .trio .p img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 22px rgba(0,0,0,.55)) drop-shadow(0 0 26px rgba(46,240,196,.18))}
+.stage .trio .p::after{content:"";position:absolute;left:12%;right:12%;bottom:-6%;height:7%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),transparent 70%);animation:shadow 6s ease-in-out infinite;animation-delay:inherit}
+.stage .trio .spray{left:31%;width:39%;bottom:8%;z-index:2}
+.stage .trio .cream{left:2%;width:31%;bottom:4%;z-index:3;animation-delay:-2s}
+.stage .trio .breath{right:6%;width:16.5%;bottom:5%;z-index:1;animation-delay:-4s}
+@keyframes hover{50%{transform:translateY(-12px) rotate(-1.5deg)}}
+@keyframes shadow{50%{transform:scaleX(.8);opacity:.6}}
+@media(prefers-reduced-motion:reduce){.stage .trio .p,.stage .trio .p::after{animation:none}}
