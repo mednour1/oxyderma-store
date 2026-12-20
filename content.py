@@ -3,7 +3,8 @@
 
 PRODUCTS = {
   "foots-deodorizer": {
-    "slug": "spray-odeur-pieds",
+    "months_per_unit": 1,  # owner: 60ml lasts about a month with normal daily use
+        "slug": "spray-odeur-pieds",
     "name": "بخاخ مزيل لريحة الرجلين",
     "fr": "Spray anti-odeurs pieds 60ml",
     "tag": "رجلين فريش طول النهار، بالنعناع والزنك",

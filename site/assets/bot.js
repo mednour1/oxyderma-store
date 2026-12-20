@@ -98,17 +98,26 @@
   function advise(s) {
     var p = P[s], o = p.offers;
     if (p.monthsPerUnit) {
-      say('شحال من مدة بغيتي تبع العلاج؟', function () {
+      var ML = { 1: 'شهر', 2: 'شهرين', 3: '3 شهور' };
+      say(['فالاستعمال العادي ديال كل نهار، الحبة كتكفي تقريبا ' + (p.monthsPerUnit === 1 ? 'شهر' : p.monthsPerUnit + ' شهور') + '.', 'شحال من مدة بغيتي تبع العلاج؟'], function () {
         choices([1, 2, 3].map(function (m) {
-          return { t: m === 1 ? 'شهر' : m === 2 ? 'شهرين' : '3 شهور', go: function () {
-            var q = Math.ceil(m / p.monthsPerUnit), i = 0;
-            o.forEach(function (x, j) { if (x.qty <= q) i = j; });
-            say('لمدة ' + (m === 1 ? 'شهر' : m === 2 ? 'شهرين' : '3 شهور') + ' كيناسبك عرض <b>' + qn(o[i].qty) + '</b> بـ ' + dh(o[i].price) + '.', function () {
-              choices([{ t: '🛒 بغيت هاد العرض', main: true, go: function () { pickOffer(s, i); } }, { t: '↩︎ رجوع', go: back(s) }]);
+          return { t: ML[m], go: function () {
+            say('واش غادي تستعملو بوحدك ولا معاك شي حد فالدار؟', function () {
+              choices([{ t: '🙋 بوحدي', go: function () { suggest(m, 1); } }, { t: '👥 معايا شي حد', go: function () { suggest(m, 2); } }]);
             });
           } };
         }));
       });
+      function suggest(m, users) {
+        var need = Math.ceil(m / p.monthsPerUnit) * users, i = 0;
+        o.forEach(function (x, j) { if (x.qty <= need) i = j; });
+        var lines = ['لـ' + ML[m] + (users > 1 ? ' وجوج ديال الناس' : '') + '، كيناسبك عرض <b>' + qn(o[i].qty) + '</b> بـ ' + dh(o[i].price) + (o[i].qty > 1 ? '، كتوفر ' + dh(o[i].qty * o[0].price - o[i].price) : '') + '.'];
+        if (need > o[i].qty) lines.push('أكبر عرض عندنا هو ' + qn(o[i].qty) + '، وتقدر تعاود تطلب ملي يقرب يسالي.');
+        else if (users === 1 && i < o.length - 1) lines.push('وإلا كان شي حد غادي يستعملو معاك، الأحسن تاخد ' + qn(o[Math.min(i + 1, o.length - 1)].qty) + '.');
+        say(lines, function () {
+          choices([{ t: '🛒 بغيت ' + qn(o[i].qty) + ' (' + o[i].price + ' DH)', main: true, go: function () { pickOffer(s, i); } }].concat(offerButtons(s).filter(function (x, j) { return j !== i; })).concat([{ t: '↩︎ رجوع', go: back(s) }]));
+        });
+      }
       return;
     }
     say(['ثمن الحبة كينقص كل ما زدتي:<ul>' + o.map(function (x) { return '<li>' + qn(x.qty) + ': ' + dh(Math.round(x.price / x.qty)) + ' للحبة</li>'; }).join('') + '</ul>',
