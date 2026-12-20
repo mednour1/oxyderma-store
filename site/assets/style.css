@@ -254,3 +254,6 @@ footer .cp{grid-column:1/-1;border-top:1px solid var(--edge);padding-top:16px;fo
 .stage .chip.c3{bottom:-1%;inset-inline-start:50%;transform:translateX(50%);animation:none}
 .stage .trio .cream{left:5%}
 .stage .trio .breath{right:auto;left:63%}
+.stage .trio .cream{left:9%}
+.stage .trio .spray{left:31%}
+.stage .trio .breath{left:60%}
