@@ -111,7 +111,7 @@
       function suggest(m, users) {
         var need = Math.ceil(m / p.monthsPerUnit) * users, i = 0;
         o.forEach(function (x, j) { if (x.qty <= need) i = j; });
-        var lines = ['لـ' + ML[m] + (users > 1 ? ' وجوج ديال الناس' : '') + '، كيناسبك عرض <b>' + qn(o[i].qty) + '</b> بـ ' + dh(o[i].price) + (o[i].qty > 1 ? '، كتوفر ' + dh(o[i].qty * o[0].price - o[i].price) : '') + '.'];
+        var lines = ['لمدة ' + ML[m] + (users > 1 ? ' وجوج ديال الناس' : '') + '، كيناسبك عرض <b>' + qn(o[i].qty) + '</b> بـ ' + dh(o[i].price) + (o[i].qty > 1 ? '، كتوفر ' + dh(o[i].qty * o[0].price - o[i].price) : '') + '.'];
         if (need > o[i].qty) lines.push('أكبر عرض عندنا هو ' + qn(o[i].qty) + '، وتقدر تعاود تطلب ملي يقرب يسالي.');
         else if (users === 1 && i < o.length - 1) lines.push('وإلا كان شي حد غادي يستعملو معاك، الأحسن تاخد ' + qn(o[Math.min(i + 1, o.length - 1)].qty) + '.');
         say(lines, function () {
