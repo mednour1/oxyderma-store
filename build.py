@@ -40,6 +40,7 @@ def head(title, desc, pre, canon, og_img=None, jsonld=None, lp=False):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@500;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/style.css">{f'<link rel="stylesheet" href="{pre}assets/lp.css"><meta name="robots" content="noindex">' if lp else ""}
+<link rel="stylesheet" href="{pre}assets/bot.css">
 <script src="{pre}assets/config.js"></script>
 <script src="{pre}assets/pixels.js"></script>
 {ld}
@@ -112,7 +113,7 @@ def index():
 <h2>أسئلة متكررة</h2>{faq_html(FAQ_STORE)}
 </div></section>
 """
-    return h + body + foot(pre) + '<script src="assets/app.js"></script>\n</body></html>\n'
+    return h + body + foot(pre) + '<script src="assets/app.js"></script>\n<script src="assets/bot-data.js"></script><script src="assets/bot.js" defer></script>\n</body></html>\n'
 
 
 def order_form(p, source="store", title="اطلب دابا وخلص ملي يوصلك"):
@@ -222,7 +223,7 @@ def product(p):
 <div class="sticky"><b></b><a class="btn" href="#order">اطلب دابا</a></div>
 {MODAL}
 """
-    return h + body + foot(pre) + f'<script src="{pre}assets/app.js"></script>\n</body></html>\n'
+    return h + body + foot(pre) + f'<script>window.OXY_PAGE_SKU={json.dumps(p["sku"])}</script><script src="{pre}assets/app.js"></script>\n<script src="{pre}assets/bot-data.js"></script><script src="{pre}assets/bot.js" defer></script>\n</body></html>\n'
 
 def sitemap():
     urls = ["/"] + [f"/products/{p['slug']}" for p in prods()]
@@ -310,9 +311,32 @@ def landing(sku="foots-deodorizer"):
 <div class="sticky"><b></b><a class="btn" href="#order">اطلب دابا</a></div>
 {MODAL}
 """
-    tail = f'<footer><div class="wrap"><div class="cp">© 2026 Oxyderma · Votre bien-être, notre priorité.</div></div></footer>\n<script src="{pre}assets/app.js"></script>\n</body></html>\n'
+    tail = f'<footer><div class="wrap"><div class="cp">© 2026 Oxyderma · Votre bien-être, notre priorité.</div></div></footer>\n<script>window.OXY_PAGE_SKU={json.dumps(sku)}</script><script src="{pre}assets/app.js"></script>\n<script src="{pre}assets/bot-data.js"></script><script src="{pre}assets/bot.js" defer></script>\n</body></html>\n'
     os.makedirs(os.path.join(OUT, "lp"), exist_ok=True)
     open(os.path.join(OUT, "lp", p["slug"] + ".html"), "w").write(h + body + tail)
 
 landing()
 print("landing page built")
+
+# ---------- Assistant bot data (from content.py + products.json only) ----------
+def bot_data():
+    prods_d = {}
+    for p in prods():
+        prods_d[p["sku"]] = {"name": p["name"], "slug": p["slug"], "tag": p["tag"], "intro": p["intro"],
+            "benefits": [list(b) for b in p["benefits"]], "ingredients": [list(i) for i in p.get("ingredients", [])],
+            "how": p["how"], "warnings": p.get("warnings", []), "offers": p["offers"]}
+    problems = [
+        {"t": "👣 ريحة الرجلين", "sku": "foots-deodorizer"},
+        {"t": "💧 العرق والريحة", "sku": "deodorant"},
+        {"t": "💊 كنعرق بزاف", "sku": "anti-transpirant"},
+        {"t": "😮‍💨 ريحة الفم", "sku": "fresh-breath"},
+        {"t": "🦷 اللثة والفم", "sku": "mint-mouth"},
+        {"t": "🔴 حبوب الظهر والصدر", "sku": "acne-corps"},
+        {"t": "💪 وجع العضلات والمفاصل", "sku": "anti-douleur"},
+        {"t": "🩲 الحكة والتسلخات", "sku": "anti-friction"},
+    ]
+    d = {"base": "/", "logo": "/img/logo-white.png", "order": ORDER, "products": prods_d, "problems": problems}
+    return "window.OXY_BOT=" + json.dumps(d, ensure_ascii=False) + ";\n"
+
+open(os.path.join(OUT, "assets", "bot-data.js"), "w").write(bot_data())
+print("bot data built")
