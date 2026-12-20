@@ -35,9 +35,18 @@
     });
     scroll();
   }
+  var LP = window.OXY_BOT_MODE === 'lp' && here;
+  var QN = { 1: 'حبة وحدة', 2: 'جوج حبات', 3: 'تلاتة حبات' };
+  function qn(q) { return QN[q] || (q + ' حبات'); }
+  function dh(v) { return '<b dir="ltr">' + v + ' DH</b>'; }
+  function home() { LP ? productMenu(here) : menu(); }
+  function packsFor(s) { return (D.packs || []).filter(function (k) { return k.skus.indexOf(s) >= 0; }); }
+
   function menu() {
     say('شنو بغيتي نعاونك فيه؟', function () {
-      var l = [{ t: '🧭 عاوني نختار', go: pickProblem }, { t: '🛍️ شوف المنتجات', go: listProducts }, { t: '🚚 التوصيل والخلاص', go: delivery }];
+      var l = [{ t: '🧭 عاوني نختار', go: pickProblem }, { t: '🛍️ شوف المنتجات', go: listProducts }];
+      if ((D.packs || []).length) l.push({ t: '📦 الباكات', go: function () { packs(D.packs); } });
+      l.push({ t: '🚚 التوصيل والخلاص', go: delivery });
       if (here) l.unshift({ t: '💬 سول على ' + P[here].name, go: function () { product(here); } });
       choices(l);
     });
@@ -56,30 +65,75 @@
     var p = P[s];
     say(['<b>' + esc(p.name) + '</b>', esc(p.intro)], function () { productMenu(s); });
   }
-  function orderLink(s) { return here === s && document.getElementById('order') ? '#order' : D.base + 'products/' + P[s].slug + '#order'; }
+  function hasForm(s) { return here === s && document.getElementById('order'); }
+  function orderLink(s) { return hasForm(s) ? '#order' : D.base + 'products/' + P[s].slug + '#order'; }
   function productMenu(s) {
     var p = P[s], l = [{ t: '✨ علاش كيصلح؟', go: function () { benefits(s); } }];
     if (p.ingredients.length) l.push({ t: '🌿 شنو فيه؟', go: function () { ingredients(s); } });
     l.push({ t: '🧴 كيفاش نستعملو؟', go: function () { how(s); } });
     if (p.warnings.length) l.push({ t: '⚠️ احتياطات', go: function () { warn(s); } });
     l.push({ t: '💰 الثمن والعروض', go: function () { price(s); } });
+    if (p.offers.length > 1) l.push({ t: '🎯 شنو العرض اللي يناسبني؟', go: function () { advise(s); } });
+    if (packsFor(s).length) l.push({ t: '📦 كاين باك فيه هاد المنتوج', go: function () { packs(packsFor(s), s); } });
+    if (LP) l.push({ t: '🚚 التوصيل والخلاص', go: delivery });
     l.push({ t: '🛒 اطلب دابا', href: orderLink(s), main: true, close: true });
-    l.push({ t: '↩︎ منتوج آخر', go: listProducts });
+    if (!LP) l.push({ t: '↩︎ منتوج آخر', go: listProducts });
     choices(l);
   }
-  function benefits(s) { say('<ul>' + P[s].benefits.map(function (b) { return '<li><b>' + esc(b[0]) + ':</b> ' + esc(b[1]) + '</li>'; }).join('') + '</ul>', function () { productMenu(s); }); }
-  function ingredients(s) { say('المكونات:<ul>' + P[s].ingredients.map(function (x) { return '<li>' + esc(x[0]) + (x[1] ? ' <span class="q">' + esc(x[1]) + '</span>' : '') + '</li>'; }).join('') + '</ul>', function () { productMenu(s); }); }
-  function how(s) { say('<ol>' + P[s].how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>', function () { productMenu(s); }); }
-  function warn(s) { say('<ul>' + P[s].warnings.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>', function () { productMenu(s); }); }
+  function back(s) { return function () { productMenu(s); }; }
+  function benefits(s) { say('<ul>' + P[s].benefits.map(function (b) { return '<li><b>' + esc(b[0]) + ':</b> ' + esc(b[1]) + '</li>'; }).join('') + '</ul>', back(s)); }
+  function ingredients(s) { say('المكونات:<ul>' + P[s].ingredients.map(function (x) { return '<li>' + esc(x[0]) + (x[1] ? ' <span class="q">' + esc(x[1]) + '</span>' : '') + '</li>'; }).join('') + '</ul>', back(s)); }
+  function how(s) { say('<ol>' + P[s].how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>', back(s)); }
+  function warn(s) { say('<ul>' + P[s].warnings.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>', back(s)); }
   function price(s) {
     var o = P[s].offers, best = o[o.length - 1];
-    say(['الأثمنة:<ul>' + o.map(function (x) { return '<li>' + ({1:'حبة وحدة',2:'جوج حبات',3:'تلاتة حبات'}[x.qty] || x.qty) + ' بـ <b dir="ltr">' + x.price + ' DH</b></li>'; }).join('') + '</ul>',
-      o.length > 1 ? 'أحسن عرض: ' + ({2:'جوج حبات',3:'تلاتة حبات'}[best.qty] || best.qty) + ' بـ <b dir="ltr">' + best.price + ' DH</b>، كتوفر <b dir="ltr">' + (best.qty * o[0].price - best.price) + ' DH</b>.' : '',
-      'التوصيل فابور والخلاص عند الاستلام.'].filter(Boolean), function () { productMenu(s); });
+    say(['الأثمنة:<ul>' + o.map(function (x) { return '<li>' + qn(x.qty) + ' بـ ' + dh(x.price) + '</li>'; }).join('') + '</ul>',
+      o.length > 1 ? 'أحسن عرض: ' + qn(best.qty) + ' بـ ' + dh(best.price) + '، كتوفر ' + dh(best.qty * o[0].price - best.price) + '.' : '',
+      'التوصيل فابور والخلاص عند الاستلام.'].filter(Boolean), back(s));
+  }
+  /* Offer advisor: by treatment length when the product's duration is known, otherwise by price per unit */
+  function offerButtons(s) {
+    return P[s].offers.map(function (x, i) { return { t: '🛒 بغيت ' + qn(x.qty) + ' (' + x.price + ' DH)', main: i === P[s].offers.length - 1, go: function () { pickOffer(s, i); } }; });
+  }
+  function advise(s) {
+    var p = P[s], o = p.offers;
+    if (p.monthsPerUnit) {
+      say('شحال من مدة بغيتي تبع العلاج؟', function () {
+        choices([1, 2, 3].map(function (m) {
+          return { t: m === 1 ? 'شهر' : m === 2 ? 'شهرين' : '3 شهور', go: function () {
+            var q = Math.ceil(m / p.monthsPerUnit), i = 0;
+            o.forEach(function (x, j) { if (x.qty <= q) i = j; });
+            say('لمدة ' + (m === 1 ? 'شهر' : m === 2 ? 'شهرين' : '3 شهور') + ' كيناسبك عرض <b>' + qn(o[i].qty) + '</b> بـ ' + dh(o[i].price) + '.', function () {
+              choices([{ t: '🛒 بغيت هاد العرض', main: true, go: function () { pickOffer(s, i); } }, { t: '↩︎ رجوع', go: back(s) }]);
+            });
+          } };
+        }));
+      });
+      return;
+    }
+    say(['ثمن الحبة كينقص كل ما زدتي:<ul>' + o.map(function (x) { return '<li>' + qn(x.qty) + ': ' + dh(Math.round(x.price / x.qty)) + ' للحبة</li>'; }).join('') + '</ul>',
+      'إلا غادي تستعملو كل نهار، أو بغيتي تقسمو مع شي حد فالدار، العروض ديال ' + qn(o[1].qty) + ' ولا ' + qn(o[o.length - 1].qty) + ' كيرجعو ليك أرخص بزاف.'], function () {
+      choices(offerButtons(s).concat([{ t: '↩︎ رجوع', go: back(s) }]));
+    });
+  }
+  function pickOffer(s, i) {
+    var f = hasForm(s);
+    if (!f) { location.href = D.base + 'products/' + P[s].slug + '#order'; return; }
+    var r = f.querySelector('input[name=offer][value="' + i + '"]');
+    if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+    close(); f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function () { var n = f.querySelector('input[name=name]'); if (n) n.focus({ preventScroll: true }); }, 700);
+  }
+  function packs(list, from) {
+    say(list.map(function (k) {
+      return '📦 <b>' + esc(k.name) + '</b><br>' + esc(k.tag) + '<ul>' + k.skus.map(function (x) { return '<li>' + esc(P[x] ? P[x].name : x) + '</li>'; }).join('') + '</ul>' + (k.price ? 'الثمن: ' + dh(k.price) : '');
+    }), function () {
+      choices(list.map(function (k) { return { t: '🛒 بغيت ' + k.name, href: k.url, main: true, close: true }; }).concat([{ t: '↩︎ رجوع', go: from ? back(from) : menu }]));
+    });
   }
   function delivery() {
     say(['🚚 التوصيل <b>فابور</b> لجميع المدن.', '💵 كتخلص <b>عند الاستلام</b>، ملي توصلك السلعة.', 'من بعد ما تطلب، كنعيطو ليك باش نأكدو معاك الطلب.'], function () {
-      choices([{ t: '🛍️ شوف المنتجات', go: listProducts }, { t: '↩︎ رجوع', go: menu }]);
+      choices(LP ? [{ t: '🛒 اطلب دابا', href: '#order', main: true, close: true }, { t: '↩︎ رجوع', go: home }] : [{ t: '🛍️ شوف المنتجات', go: listProducts }, { t: '↩︎ رجوع', go: menu }]);
     });
   }
   function open(action) {
@@ -88,7 +142,7 @@
     if (!started) {
       started = true;
       say(['مرحبا بيك 👋', here ? 'شفتك كتشوف <b>' + esc(P[here].name) + '</b>. أي سؤال عندك، أنا هنا نعاونك.' : 'أي حاجة احتاجيتيها، أنا هنا نعاونك تختار المنتوج اللي يناسبك.'], function () {
-        if (action) { user(action.label); action.go(); } else menu();
+        if (action) { user(action.label); action.go(); } else home();
       });
     } else if (action) { user(action.label); action.go(); }
   }
@@ -97,12 +151,21 @@
   root.querySelector('.oxbot-x').addEventListener('click', close);
 
   /* Teaser bubble: rotating messages next to the button */
-  var tips = [
-    { t: 'مرحبا 👋 محتاج مساعدة تختار المنتوج اللي يناسبك؟', label: '🧭 عاوني نختار', go: pickProblem },
-    { t: '🛍️ شوف المنتجات ديالنا وشنو كيدير كل واحد', label: '🛍️ شوف المنتجات', go: listProducts },
-    { t: '🚚 التوصيل فابور والخلاص عند الاستلام', label: '🚚 التوصيل والخلاص', go: delivery }
-  ];
-  if (here) tips.unshift({ t: 'عندك شي سؤال على ' + P[here].name + '؟ 💬', label: '💬 سول على ' + P[here].name, go: function () { product(here); } });
+  var tips;
+  if (LP) {
+    var po = P[here].offers, b2 = po[1];
+    tips = [{ t: 'عندك شي سؤال على ' + P[here].name + '؟ 💬', label: '💬 سول على ' + P[here].name, go: function () { productMenu(here); } }];
+    if (b2) tips.push({ t: '💰 ' + qn(b2.qty) + ' بـ ' + b2.price + ' DH بلاصة ' + (b2.qty * po[0].price) + ' DH', label: '🎯 شنو العرض اللي يناسبني؟', go: function () { advise(here); } });
+    tips.push({ t: '🧴 بغيتي تعرف كيفاش كيتستعمل؟', label: '🧴 كيفاش نستعملو؟', go: function () { how(here); } });
+    tips.push({ t: '🚚 التوصيل فابور والخلاص عند الاستلام', label: '🚚 التوصيل والخلاص', go: delivery });
+  } else {
+    tips = [
+      { t: 'مرحبا 👋 محتاج مساعدة تختار المنتوج اللي يناسبك؟', label: '🧭 عاوني نختار', go: pickProblem },
+      { t: '🛍️ شوف المنتجات ديالنا وشنو كيدير كل واحد', label: '🛍️ شوف المنتجات', go: listProducts },
+      { t: '🚚 التوصيل فابور والخلاص عند الاستلام', label: '🚚 التوصيل والخلاص', go: delivery }
+    ];
+    if (here) tips.unshift({ t: 'عندك شي سؤال على ' + P[here].name + '؟ 💬', label: '💬 سول على ' + P[here].name, go: function () { product(here); } });
+  }
   var teaser = document.createElement('div'); teaser.className = 'oxbot-teaser'; teaser.hidden = true;
   teaser.innerHTML = '<button class="tx" aria-label="سد">×</button><span class="tt"></span>';
   root.appendChild(teaser);

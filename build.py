@@ -98,13 +98,13 @@ def index():
     trust = [("cod", "الدفع عند الاستلام"), ("truck", "توصيل مجاني لجميع المدن"), ("phone", "كنعيطو ليك نأكدو الطلب"), ("leaf", "مكونات مختارة بعناية")]
     body = f"""
 """+HERO.format(hs=hero["slug"],hi=hero["img"][0],mq="".join(f'<span>{ICONS[i]}{E(t)}</span>' for i,t in trust*2))+f"""<section class="s" id="products"><div class="wrap">
-<div class="head"><div><span class="hud">Collection</span><h2>المنتجات ديالنا</h2></div><p>كل منتج كيوصلك بالدفع عند الاستلام</p></div>
+<div class="head"><div><span class="hud">Nos produits</span><h2>المنتجات ديالنا</h2></div><p>كل منتج كيوصلك بالدفع عند الاستلام</p></div>
 <div class="grid">{"".join(card(p, pre) for p in ps)}</div>
 
 </div></section>
 
 <section class="s" id="how"><div class="wrap">
-<div class="head"><div><span class="hud">How it works</span><h2>كيفاش كنطلب؟</h2></div></div>
+<div class="head"><div><span class="hud">Comment commander</span><h2>كيفاش كنطلب؟</h2></div></div>
 <div class="why">
 <div class="reveal"><span class="n">01</span><h3>ختار المنتج</h3><p>دخل للصفحة ديال المنتج وختار العرض اللي بغيتي.</p></div>
 <div class="reveal"><span class="n">02</span><h3>عمر الفورمولير</h3><p>السمية، التيليفون، المدينة والعنوان. ما كتخلص والو دابا.</p></div>
@@ -131,7 +131,7 @@ def order_form(p, source="store", title="اطلب دابا وخلص ملي يو�
         oh += f'<label class="offer"><input type="radio" name="offer" value="{i}"{chk}><span class="dot"></span><span class="t"><b>{names[o["qty"]]}</b>{sv}</span><span class="p">{o["price"]} DH</span>{pop}</label>'
     pdata = {"sku": p["sku"], "name": p["name"], "offers": offers}
     return f"""<form class="order" id="order" novalidate data-source="{source}" data-product='{E(json.dumps(pdata, ensure_ascii=False))}'>
-<span class="hud">Secure order · COD</span><h2>{title}</h2>
+<span class="hud">Commande sécurisée · Paiement à la livraison</span><h2>{title}</h2>
 <div class="offers">{oh}</div>
 <div class="fld"><label for="f-name">السمية الكاملة</label><input id="f-name" name="name" autocomplete="name" required><span class="err"></span></div>
 <div class="fld"><label for="f-phone">رقم الهاتف</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06XXXXXXXX" dir="ltr" required><span class="err"></span></div>
@@ -139,7 +139,7 @@ def order_form(p, source="store", title="اطلب دابا وخلص ملي يو�
 <div class="fld"><label for="f-city">المدينة</label><input id="f-city" name="city" autocomplete="address-level2" required><span class="err"></span></div>
 <div class="fld"><label for="f-address">العنوان</label><input id="f-address" name="address" autocomplete="street-address" required><span class="err"></span></div>
 </div>
-<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="hp" aria-hidden="true"><label>Site web<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="total"><span>المجموع</span><b></b></div>
 <button class="btn" type="submit">أكد الطلب</button>
 <p class="formerr err" hidden></p>
@@ -165,7 +165,7 @@ def details(p):
         if p.get("storage"): parts += f'<p class="stor">{E(p["storage"])}</p>'
         parts += "</div>"
     if not parts: return ""
-    return f'<section class="s"><div class="wrap"><span class="hud">Info</span><h2>معلومات المنتج</h2><div class="dgrid">{parts}</div></div></section>'
+    return f'<section class="s"><div class="wrap"><span class="hud">Informations</span><h2>معلومات المنتج</h2><div class="dgrid">{parts}</div></div></section>'
 
 def product(p):
     pre = "../"
@@ -207,12 +207,12 @@ def product(p):
 </div></div></div>
 
 <section class="s"><div class="wrap">
-<span class="hud">Benefits</span><h2>علاش {E(p["name"])}؟</h2>
+<span class="hud">Bienfaits</span><h2>علاش {E(p["name"])}؟</h2>
 <div class="ben">{"".join(f"<div><h3>{E(a)}</h3><p>{E(b)}</p></div>" for a, b in p["benefits"])}</div>
 </div></section>
 
 <section class="s"><div class="wrap">
-<span class="hud">Protocol</span><h2>طريقة الاستعمال</h2>
+<span class="hud">Mode d’emploi</span><h2>طريقة الاستعمال</h2>
 <ol class="steps">{"".join(f"<li>{E(x)}</li>" for x in p["how"])}</ol>
 </div></section>
 
@@ -252,9 +252,9 @@ def landing(sku="foots-deodorizer"):
     steps = [("lp-dry.webp", "غسل ونشف", "غسل رجليك ونشفهم مزيان، حتى بين الصوابع."),
              ("lp-foot.webp", "بخ على الرجلين", "بخ بالتساوي على الرجلين وهوما نقيين وناشفين."),
              ("lp-shoe.webp", "خليه ينشف", "خلي البخاخ ينشف قبل ما تلبس الصباط، وعاود كل نهار.")]
-    feats = [("MINT", "النعناع", "انتعاش وبرودة من أول بخة."),
+    feats = [("MENTHE", "النعناع", "انتعاش وبرودة من أول بخة."),
              ("ZINC", "الزنك", "كيعاون يقلل البكتيريا اللي كتسبب الريحة."),
-             ("SKIN", "كيرطب الجلد", "كيعاون يخلي الرجلين مرطبين ونعام.")]
+             ("PEAU", "كيرطب الجلد", "كيعاون يخلي الرجلين مرطبين ونعام.")]
     body = f"""
 <section class="hero lp-hero"><div class="wrap">
 <div>
@@ -268,21 +268,21 @@ def landing(sku="foots-deodorizer"):
 <div class="stage" aria-hidden="true">
 <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
 <div class="core"><img src="{pre}img/lp-hero.webp" alt="" width="1080" height="1350"></div><div class="scan"></div>
-<div class="chip c1"><span class="hud">Freshness</span>طول النهار</div>
-<div class="chip c2"><span class="hud">Formula</span>نعناع + زنك</div>
-<div class="chip c3"><span class="hud">Delivery</span>مجاني · الدفع عند الاستلام</div>
+<div class="chip c1"><span class="hud">Fraîcheur</span>طول النهار</div>
+<div class="chip c2"><span class="hud">Formule</span>نعناع + زنك</div>
+<div class="chip c3"><span class="hud">Livraison</span>مجاني · الدفع عند الاستلام</div>
 </div>
 </div></section>
 
 <section class="s"><div class="wrap">
-<span class="hud">The problem</span><h2>واش عمرك تحشمتي تحيد الصباط؟</h2>
+<span class="hud">Le problème</span><h2>واش عمرك تحشمتي تحيد الصباط؟</h2>
 <div class="pain">{"".join(f'<div class="reveal"><img src="{pre}img/{im}" alt="{E(a)}" loading="lazy" width="1080" height="1350"><span><i>0{i+1}</i><b>{E(a)}</b><p>{E(b)}</p></span></div>' for i,(im,a,b) in enumerate(pains))}</div>
 </div></section>
 
 <section class="s"><div class="wrap split">
 <figure class="reveal vid"><video src="{pre}img/lp-hero.mp4" poster="{pre}img/lp-hero-poster.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="1280" aria-label="{E(p["name"])}"></video></figure>
 <div>
-<span class="hud">The solution</span><h2>رجلين فريش ومرتاحين</h2>
+<span class="hud">La solution</span><h2>رجلين فريش ومرتاحين</h2>
 <p style="color:#c4cbf2">{E(p["intro"])}</p>
 <div class="feat">{"".join(f'<div><span class="ic">{c}</span><div><b>{E(a)}</b><p>{E(b)}</p></div></div>' for c,a,b in feats)}</div>
 <div class="lab"><span>صنع فالمغرب</span><span>منتوج تجميلي</span><span>للرجال والعيالات</span></div>
@@ -290,7 +290,7 @@ def landing(sku="foots-deodorizer"):
 </div></section>
 
 <section class="s"><div class="wrap">
-<span class="hud">Protocol</span><h2>كيفاش كيتستعمل؟</h2>
+<span class="hud">Mode d’emploi</span><h2>كيفاش كيتستعمل؟</h2>
 <figure class="tuto reveal"><video src="{pre}img/lp-tuto.mp4" poster="{pre}img/lp-tuto-poster.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="1280" aria-label="طريقة استعمال البخاخ"></video><button type="button" class="snd" onclick="var v=this.previousElementSibling;v.muted=!v.muted;if(!v.muted)v.currentTime=0,v.play();this.classList.toggle('on',!v.muted);this.textContent=v.muted?'🔇 شعل الصوت':'🔊 الصوت خدام'">🔇 شعل الصوت</button></figure>
 <div class="stepcards">{"".join(f'<div class="reveal">{f"<img src=\"{pre}img/{im}\" alt=\"{E(a)}\" loading=\"lazy\" width=\"1080\" height=\"1350\">" if im else "<div class=\"stepph\"><span>01</span></div>"}<span><i>0{i+1}</i><b>{E(a)}</b><p>{E(b)}</p></span></div>' for i,(im,a,b) in enumerate(steps))}</div>
 <p style="text-align:center;margin-top:26px"><a class="btn" href="#order">بغيتو دابا</a></p>
@@ -301,7 +301,7 @@ def landing(sku="foots-deodorizer"):
 </div></section>
 
 <section class="s"><div class="wrap" style="max-width:820px">
-<span class="hud">FAQ</span><h2>أسئلة متكررة</h2>{faq_html(p["faq"] + FAQ_STORE[:3])}
+<span class="hud">Questions fréquentes</span><h2>أسئلة متكررة</h2>{faq_html(p["faq"] + FAQ_STORE[:3])}
 </div></section>
 
 <section class="final"><div class="wrap">
@@ -313,7 +313,7 @@ def landing(sku="foots-deodorizer"):
 <div class="sticky"><b></b><a class="btn" href="#order">اطلب دابا</a></div>
 {MODAL}
 """
-    tail = f'<footer><div class="wrap"><div class="cp">© 2026 Oxyderma · Votre bien-être, notre priorité.</div></div></footer>\n<script>window.OXY_PAGE_SKU={json.dumps(sku)}</script><script src="{pre}assets/app.js"></script>\n<script src="{pre}assets/bot-data.js"></script><script src="{pre}assets/bot.js?v={BOTV}" defer></script>\n</body></html>\n'
+    tail = f'<footer><div class="wrap"><div class="cp">© 2026 Oxyderma · Votre bien-être, notre priorité.</div></div></footer>\n<script>window.OXY_PAGE_SKU={json.dumps(sku)};window.OXY_BOT_MODE="lp"</script><script src="{pre}assets/app.js"></script>\n<script src="{pre}assets/bot-data.js"></script><script src="{pre}assets/bot.js?v={BOTV}" defer></script>\n</body></html>\n'
     os.makedirs(os.path.join(OUT, "lp"), exist_ok=True)
     open(os.path.join(OUT, "lp", p["slug"] + ".html"), "w").write(h + body + tail)
 
@@ -321,12 +321,16 @@ landing()
 print("landing page built")
 
 # ---------- Assistant bot data (from content.py + products.json only) ----------
+# Packs shown by the bot. Empty until the pack exists in Space Seller with its own SKU (see PLAN-pack.md).
+PACKS = []
+
 def bot_data():
     prods_d = {}
     for p in prods():
         prods_d[p["sku"]] = {"name": p["name"], "slug": p["slug"], "tag": p["tag"], "intro": p["intro"],
             "benefits": [list(b) for b in p["benefits"]], "ingredients": [list(i) for i in p.get("ingredients", [])],
-            "how": p["how"], "warnings": p.get("warnings", []), "offers": p["offers"]}
+            "how": p["how"], "warnings": p.get("warnings", []), "offers": p["offers"],
+            "monthsPerUnit": p.get("months_per_unit")}
     problems = [
         {"t": "👣 ريحة الرجلين", "sku": "foots-deodorizer"},
         {"t": "💧 العرق والريحة", "sku": "deodorant"},
@@ -337,7 +341,7 @@ def bot_data():
         {"t": "💪 وجع العضلات والمفاصل", "sku": "anti-douleur"},
         {"t": "🩲 الحكة والتسلخات", "sku": "anti-friction"},
     ]
-    d = {"base": "/", "logo": "/img/logo-white.png", "order": ORDER, "products": prods_d, "problems": problems}
+    d = {"base": "/", "logo": "/img/logo-white.png", "order": ORDER, "products": prods_d, "problems": problems, "packs": PACKS}
     return "window.OXY_BOT=" + json.dumps(d, ensure_ascii=False) + ";\n"
 
 open(os.path.join(OUT, "assets", "bot-data.js"), "w").write(bot_data())
