@@ -245,3 +245,10 @@ footer .cp{grid-column:1/-1;border-top:1px solid var(--edge);padding-top:16px;fo
 @keyframes hover{50%{transform:translateY(-12px) rotate(-1.5deg)}}
 @keyframes shadow{50%{transform:scaleX(.8);opacity:.6}}
 @media(prefers-reduced-motion:reduce){.stage .trio .p,.stage .trio .p::after{animation:none}}
+.stage .trio{inset:7% 5% 13%}
+.stage .trio .spray{left:30%;width:42%;bottom:9%}
+.stage .trio .cream{left:0;width:34%;bottom:3%}
+.stage .trio .breath{right:3%;width:18.5%;bottom:6%}
+.stage .chip.c1{top:4%;inset-inline-start:2%}
+.stage .chip.c2{top:4%;inset-inline-end:0;bottom:auto}
+.stage .chip.c3{bottom:-1%;inset-inline-start:50%;transform:translateX(50%);animation:none}
