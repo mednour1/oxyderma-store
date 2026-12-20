@@ -11,6 +11,8 @@ WHATSAPP = ""  # e.g. "2126XXXXXXXX" — empty hides the button
 
 data = {p["sku"]: p for p in json.load(open(os.path.join(ROOT, "products.json")))}
 E = html.escape
+import hashlib
+BOTV = hashlib.md5(open(os.path.join(OUT if "OUT" in dir() else "site","assets","bot.js"),"rb").read()+open(os.path.join("site","assets","bot.css"),"rb").read()).hexdigest()[:8]
 
 def prods():
     for sku in ORDER:
@@ -40,7 +42,7 @@ def head(title, desc, pre, canon, og_img=None, jsonld=None, lp=False):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@500;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/style.css">{f'<link rel="stylesheet" href="{pre}assets/lp.css"><meta name="robots" content="noindex">' if lp else ""}
-<link rel="stylesheet" href="{pre}assets/bot.css">
+<link rel="stylesheet" href="{pre}assets/bot.css?v={BOTV}">
 <script src="{pre}assets/config.js"></script>
 <script src="{pre}assets/pixels.js"></script>
 {ld}
@@ -113,7 +115,7 @@ def index():
 <h2>أسئلة متكررة</h2>{faq_html(FAQ_STORE)}
 </div></section>
 """
-    return h + body + foot(pre) + '<script src="assets/app.js"></script>\n<script src="assets/bot-data.js"></script><script src="assets/bot.js" defer></script>\n</body></html>\n'
+    return h + body + foot(pre) + f'<script src="assets/app.js"></script>\n<script src="assets/bot-data.js"></script><script src="assets/bot.js?v={BOTV}" defer></script>\n</body></html>\n'
 
 
 def order_form(p, source="store", title="اطلب دابا وخلص ملي يوصلك"):
@@ -223,7 +225,7 @@ def product(p):
 <div class="sticky"><b></b><a class="btn" href="#order">اطلب دابا</a></div>
 {MODAL}
 """
-    return h + body + foot(pre) + f'<script>window.OXY_PAGE_SKU={json.dumps(p["sku"])}</script><script src="{pre}assets/app.js"></script>\n<script src="{pre}assets/bot-data.js"></script><script src="{pre}assets/bot.js" defer></script>\n</body></html>\n'
+    return h + body + foot(pre) + f'<script>window.OXY_PAGE_SKU={json.dumps(p["sku"])}</script><script src="{pre}assets/app.js"></script>\n<script src="{pre}assets/bot-data.js"></script><script src="{pre}assets/bot.js?v={BOTV}" defer></script>\n</body></html>\n'
 
 def sitemap():
     urls = ["/"] + [f"/products/{p['slug']}" for p in prods()]
@@ -311,7 +313,7 @@ def landing(sku="foots-deodorizer"):
 <div class="sticky"><b></b><a class="btn" href="#order">اطلب دابا</a></div>
 {MODAL}
 """
-    tail = f'<footer><div class="wrap"><div class="cp">© 2026 Oxyderma · Votre bien-être, notre priorité.</div></div></footer>\n<script>window.OXY_PAGE_SKU={json.dumps(sku)}</script><script src="{pre}assets/app.js"></script>\n<script src="{pre}assets/bot-data.js"></script><script src="{pre}assets/bot.js" defer></script>\n</body></html>\n'
+    tail = f'<footer><div class="wrap"><div class="cp">© 2026 Oxyderma · Votre bien-être, notre priorité.</div></div></footer>\n<script>window.OXY_PAGE_SKU={json.dumps(sku)}</script><script src="{pre}assets/app.js"></script>\n<script src="{pre}assets/bot-data.js"></script><script src="{pre}assets/bot.js?v={BOTV}" defer></script>\n</body></html>\n'
     os.makedirs(os.path.join(OUT, "lp"), exist_ok=True)
     open(os.path.join(OUT, "lp", p["slug"] + ".html"), "w").write(h + body + tail)
 
