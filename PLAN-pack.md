@@ -4,7 +4,7 @@ Name: **Pack Fresh 360°** — "فريش من الراس حتى الرجلين" 
 Contents:
 - foots-deodorizer — بخاخ مزيل لريحة الرجلين
 - deodorant — كريم مزيل العرق
-- fresh-breath (or mint-mouth, to confirm) — ريحة الفم
+- fresh-breath — خلاصة طبيعية لنفس منعش (chosen: odor theme). Its fiche has no usage/ingredients yet: get them from Space Seller before launch.
 
 Steps when it is ready:
 1. Create the pack in Space Seller with its own SKU and price (account manager).
