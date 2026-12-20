@@ -322,7 +322,8 @@ print("landing page built")
 
 # ---------- Assistant bot data (from content.py + products.json only) ----------
 # Packs shown by the bot. Empty until the pack exists in Space Seller with its own SKU (see PLAN-pack.md).
-PACKS = []
+PACKS = [{"name": "Pack Fresh 360°", "tag": "فريش من الراس حتى الرجلين: الرجلين، العرق والفم فباك واحد، بثمن أرخص.",
+          "skus": ["foots-deodorizer", "deodorant", "fresh-breath"], "price": 399, "url": "/products/pack-fresh-360#order"}]
 
 def bot_data():
     prods_d = {}

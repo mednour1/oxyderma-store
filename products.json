@@ -162,5 +162,20 @@
     "price": 299
    }
   ]
+ },
+ {
+  "sku": "pack-pack-fresh-360",
+  "name": "Pack Fresh 360°",
+  "category": "باك",
+  "cost": 135,
+  "price": 399,
+  "landing": false,
+  "image": "",
+  "offers": [
+   {
+    "qty": 1,
+    "price": 399
+   }
+  ]
  }
 ]
