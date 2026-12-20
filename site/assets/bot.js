@@ -73,8 +73,8 @@
   function warn(s) { say('<ul>' + P[s].warnings.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>', function () { productMenu(s); }); }
   function price(s) {
     var o = P[s].offers, best = o[o.length - 1];
-    say(['الأثمنة:<ul>' + o.map(function (x) { return '<li>' + x.qty + (x.qty > 1 ? ' حبات' : ' حبة') + ' بـ <b dir="ltr">' + x.price + ' DH</b></li>'; }).join('') + '</ul>',
-      o.length > 1 ? 'أحسن عرض: ' + best.qty + ' حبات بـ <b dir="ltr">' + best.price + ' DH</b>، كتوفر بزاف على الحبة.' : '',
+    say(['الأثمنة:<ul>' + o.map(function (x) { return '<li>' + ({1:'حبة وحدة',2:'جوج حبات',3:'تلاتة حبات'}[x.qty] || x.qty) + ' بـ <b dir="ltr">' + x.price + ' DH</b></li>'; }).join('') + '</ul>',
+      o.length > 1 ? 'أحسن عرض: ' + ({2:'جوج حبات',3:'تلاتة حبات'}[best.qty] || best.qty) + ' بـ <b dir="ltr">' + best.price + ' DH</b>، كتوفر <b dir="ltr">' + (best.qty * o[0].price - best.price) + ' DH</b>.' : '',
       'التوصيل فابور والخلاص عند الاستلام.'].filter(Boolean), function () { productMenu(s); });
   }
   function delivery() {
