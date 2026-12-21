@@ -54,7 +54,7 @@ PRODUCTS = {
     "name": "كبسولات ضد التعرق",
     "fr": "Transpiration Control · Complément alimentaire, 30 gélules",
     "tag": "مكمل غذائي كيعاون الجسم ينظم العرق",
-    "img": ["caps-real-1.webp", "caps-real-2.webp"],
+    "img": ["caps-real-3.webp", "caps-real-1.webp"],
     "intro": "مكمل غذائي بمستخلصات طبيعية: الكلوروفيل، المريمية (السالمية) والأتاي الخضر، مع الزنك. مصاوب باش يعاون يقلل العرق الزايد والريحة ديال الجسم، ويعطيك إحساس بالراحة والانتعاش طول النهار.",
     "benefits": [
       ("أقل عرق", "كيعاون يقلل العرق الزايد من الداخل."),
@@ -77,7 +77,7 @@ PRODUCTS = {
     "name": "خلاصة طبيعية لنفس منعش",
     "fr": "Pureté & Fraîcheur · Solution naturelle pour l’haleine 50ml",
     "tag": "نفس منعش وثقة طول النهار",
-    "img": ["breath-real-2.webp", "breath-real-1.webp"],
+    "img": ["breath-real-3.webp", "breath-real-1.webp"],
     "intro": "خلاصة فيها النعناع وزيوت طبيعية مضادة للبكتيريا، كتعاون تنقي الفم وتحيد الريحة الخايبة. مع الاستعمال المنتظم كتعطيك نفس منعش وإحساس بالنظافة طول النهار.",
     "benefits": [
       ("نفس منعش", "كتعاون تحيد الريحة الخايبة ديال الفم."),
@@ -180,7 +180,7 @@ PRODUCTS["pack-pack-fresh-360"] = {
     "name": "Pack Fresh 360°",
     "fr": "Pack Fresh 360° · Fraîcheur de la tête aux pieds",
     "tag": "فريش من الراس حتى الرجلين: الرجلين، العرق والفم فباك واحد",
-    "img": ["pack-fresh-360-v3.webp", "spray-studio.webp", "cream-real-1.webp", "breath-real-2.webp"],
+    "img": ["pack-fresh-360-v4.webp", "spray-studio.webp", "cream-real-1.webp", "breath-real-3.webp", "pack-fresh-360-v3.webp"],
     "intro": "باك كيجمع تلاتة ديال المنتجات ديال Oxyderma ضد الريحة: البخاخ ديال الرجلين بالنعناع والزنك، الكريم مزيل العرق، والخلاصة الطبيعية لنفس منعش. باش تبقى فريش من الراس حتى الرجلين، بثمن أرخص من إلا شريتيهم بوحدهم.",
     "benefits": [
         ["بخاخ الرجلين 60ml", "كيعاون يحيد ريحة الرجلين ويحارب البكتيريا اللي كتسببها، بالنعناع والزنك."],
