@@ -37,7 +37,7 @@
   }
   var LP = window.OXY_BOT_MODE === 'lp' && here;
   var QN = { 1: 'حبة وحدة', 2: 'جوج حبات', 3: 'تلاتة حبات' };
-  function qn(q) { return QN[q] || (q + ' حبات'); }
+  function qn(q, s) { if (s && String(s).indexOf('pack') === 0) return { 1: 'باك واحد', 2: 'جوج باكات', 3: 'تلاتة باكات' }[q] || (q + ' باكات'); return QN[q] || (q + ' حبات'); }
   function dh(v) { return '<b dir="ltr">' + v + ' DH</b>'; }
   function home() { LP ? productMenu(here) : menu(); }
   function packsFor(s) { return (D.packs || []).filter(function (k) { return k.skus.indexOf(s) >= 0; }); }
@@ -87,13 +87,13 @@
   function warn(s) { say('<ul>' + P[s].warnings.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>', back(s)); }
   function price(s) {
     var o = P[s].offers, best = o[o.length - 1];
-    say(['الأثمنة:<ul>' + o.map(function (x) { return '<li>' + qn(x.qty) + ' بـ ' + dh(x.price) + '</li>'; }).join('') + '</ul>',
-      o.length > 1 ? 'أحسن عرض: ' + qn(best.qty) + ' بـ ' + dh(best.price) + '، كتوفر ' + dh(best.qty * o[0].price - best.price) + '.' : '',
+    say(['الأثمنة:<ul>' + o.map(function (x) { return '<li>' + qn(x.qty, s) + ' بـ ' + dh(x.price) + '</li>'; }).join('') + '</ul>',
+      o.length > 1 ? 'أحسن عرض: ' + qn(best.qty, s) + ' بـ ' + dh(best.price) + '، كتوفر ' + dh(best.qty * o[0].price - best.price) + '.' : '',
       'التوصيل فابور والخلاص عند الاستلام.'].filter(Boolean), back(s));
   }
   /* Offer advisor: by treatment length when the product's duration is known, otherwise by price per unit */
   function offerButtons(s) {
-    return P[s].offers.map(function (x, i) { return { t: '🛒 بغيت ' + qn(x.qty) + ' (' + x.price + ' DH)', main: i === P[s].offers.length - 1, go: function () { pickOffer(s, i); } }; });
+    return P[s].offers.map(function (x, i) { return { t: '🛒 بغيت ' + qn(x.qty, s) + ' (' + x.price + ' DH)', main: i === P[s].offers.length - 1, go: function () { pickOffer(s, i); } }; });
   }
   function advise(s) {
     var p = P[s], o = p.offers;
@@ -111,17 +111,18 @@
       function suggest(m, users) {
         var need = Math.ceil(m / p.monthsPerUnit) * users, i = 0;
         o.forEach(function (x, j) { if (x.qty <= need) i = j; });
-        var lines = ['لمدة ' + ML[m] + (users > 1 ? ' وجوج ديال الناس' : '') + '، كيناسبك عرض <b>' + qn(o[i].qty) + '</b> بـ ' + dh(o[i].price) + (o[i].qty > 1 ? '، كتوفر ' + dh(o[i].qty * o[0].price - o[i].price) : '') + '.'];
-        if (need > o[i].qty) lines.push('أكبر عرض عندنا هو ' + qn(o[i].qty) + '، وتقدر تعاود تطلب ملي يقرب يسالي.');
-        else if (users === 1 && i < o.length - 1) lines.push('وإلا كان شي حد غادي يستعملو معاك، الأحسن تاخد ' + qn(o[Math.min(i + 1, o.length - 1)].qty) + '.');
+        var lines = ['لمدة ' + ML[m] + (users > 1 ? ' وجوج ديال الناس' : '') + '، كيناسبك عرض <b>' + qn(o[i].qty, s) + '</b> بـ ' + dh(o[i].price) + (o[i].qty > 1 ? '، كتوفر ' + dh(o[i].qty * o[0].price - o[i].price) : '') + '.'];
+        if (need > o[i].qty) lines.push('أكبر عرض عندنا هو ' + qn(o[i].qty, s) + '، وتقدر تعاود تطلب ملي يقرب يسالي.');
+        else if (users === 1 && i < o.length - 1) lines.push('وإلا كان شي حد غادي يستعملو معاك، الأحسن تاخد ' + qn(o[Math.min(i + 1, o.length - 1)].qty, s) + '.');
         say(lines, function () {
-          choices([{ t: '🛒 بغيت ' + qn(o[i].qty) + ' (' + o[i].price + ' DH)', main: true, go: function () { pickOffer(s, i); } }].concat(offerButtons(s).filter(function (x, j) { return j !== i; })).concat([{ t: '↩︎ رجوع', go: back(s) }]));
+          choices([{ t: '🛒 بغيت ' + qn(o[i].qty, s) + ' (' + o[i].price + ' DH)', main: true, go: function () { pickOffer(s, i); } }].concat(offerButtons(s).filter(function (x, j) { return j !== i; })).concat([{ t: '↩︎ رجوع', go: back(s) }]));
         });
       }
       return;
     }
-    say(['ثمن الحبة كينقص كل ما زدتي:<ul>' + o.map(function (x) { return '<li>' + qn(x.qty) + ': ' + dh(Math.round(x.price / x.qty)) + ' للحبة</li>'; }).join('') + '</ul>',
-      'إلا غادي تستعملو كل نهار، أو بغيتي تقسمو مع شي حد فالدار، العروض ديال ' + qn(o[1].qty) + ' ولا ' + qn(o[o.length - 1].qty) + ' كيرجعو ليك أرخص بزاف.'], function () {
+    var PK = String(s).indexOf('pack') === 0;
+    say([(PK ? 'ثمن الباك' : 'ثمن الحبة') + ' كينقص كل ما زدتي:<ul>' + o.map(function (x) { return '<li>' + qn(x.qty, s) + ': ' + dh(Math.round(x.price / x.qty)) + (PK ? ' للباك' : ' للحبة') + '</li>'; }).join('') + '</ul>',
+      'إلا غادي تستعملو كل نهار، أو بغيتي تقسمو مع شي حد فالدار، العروض ديال ' + qn(o[1].qty, s) + ' ولا ' + qn(o[o.length - 1].qty, s) + ' كيرجعو ليك أرخص بزاف.'], function () {
       choices(offerButtons(s).concat([{ t: '↩︎ رجوع', go: back(s) }]));
     });
   }
@@ -164,7 +165,7 @@
   if (LP) {
     var po = P[here].offers, b2 = po[1];
     tips = [{ t: 'عندك شي سؤال على ' + P[here].name + '؟ 💬', label: '💬 سول على ' + P[here].name, go: function () { productMenu(here); } }];
-    if (b2) tips.push({ t: '💰 ' + qn(b2.qty) + ' بـ ' + b2.price + ' DH بلاصة ' + (b2.qty * po[0].price) + ' DH', label: '🎯 شنو العرض اللي يناسبني؟', go: function () { advise(here); } });
+    if (b2) tips.push({ t: '💰 ' + qn(b2.qty, here) + ' بـ ' + b2.price + ' DH بلاصة ' + (b2.qty * po[0].price) + ' DH', label: '🎯 شنو العرض اللي يناسبني؟', go: function () { advise(here); } });
     tips.push({ t: '🧴 بغيتي تعرف كيفاش كيتستعمل؟', label: '🧴 كيفاش نستعملو؟', go: function () { how(here); } });
     tips.push({ t: '🚚 التوصيل فابور والخلاص عند الاستلام', label: '🚚 التوصيل والخلاص', go: delivery });
   } else {

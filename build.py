@@ -342,7 +342,7 @@ def landing_pack(sku="pack-pack-fresh-360"):
 <span class="hud">Oxyderma · Pack Fresh 360°</span>
 <h1>فريش من الراس <span class="glow">حتى الرجلين</span></h1>
 <p class="lead">تلاتة ديال المنتجات ضد الريحة فباك واحد: الرجلين، العرق والفم. بثمن أرخص من إلا شريتيهم بوحدهم.</p>
-<div class="price-line"><b>{price} DH</b><span>· بلاصة <s>{total} درهم</s></span></div>
+<div class="price-line"><b>{price} DH</b><span>· بلاصة <s>{total} درهم</s> · جوج باكات بـ{p["offers"][1]["price"]}</span></div>
 <div class="acts"><a class="btn" href="#order">اطلب الباك · الدفع عند الاستلام</a></div>
 <div class="stats"><div><b>3</b><span>منتجات فباك واحد</span></div><div><b>{total - price} DH</b><span>كتوفر</span></div><div><b>0 DH</b><span>قبل الاستلام</span></div></div>
 </div>
@@ -387,7 +387,7 @@ def landing_pack(sku="pack-pack-fresh-360"):
 </div></section>
 
 <section class="s" id="order-sec"><div class="wrap order-wrap">
-{order_form(p, "lp", f"Pack Fresh 360° بـ{price} درهم بلاصة {total}")}
+{order_form(p, "lp", f"باك بـ{price} درهم · جوج باكات بـ{p['offers'][1]['price']} درهم")}
 </div></section>
 
 <section class="s"><div class="wrap" style="max-width:820px">

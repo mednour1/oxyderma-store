@@ -175,6 +175,10 @@
    {
     "qty": 1,
     "price": 399
+   },
+   {
+    "qty": 2,
+    "price": 699
    }
   ],
   "badge": true

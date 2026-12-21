@@ -3,7 +3,7 @@
 //   SHEET_WEBHOOK_URL  = Google Apps Script web app URL
 //   SHEET_SECRET       = same secret as in apps-script.gs
 // Prices live here on the server: the browser never decides the price.
-const PRICES = {"deodorant": {"1": 249, "2": 349, "3": 449}, "anti-transpirant": {"1": 249, "2": 349, "3": 449}, "foots-deodorizer": {"1": 249, "2": 349, "3": 449}, "fresh-breath": {"1": 199, "2": 299}, "mint-mouth": {"1": 199, "2": 299}, "acne-corps": {"1": 199, "2": 299}, "anti-douleur": {"1": 199, "2": 299}, "anti-friction": {"1": 199, "2": 299}, "pack-pack-fresh-360": {"1": 399}};
+const PRICES = {"deodorant": {"1": 249, "2": 349, "3": 449}, "anti-transpirant": {"1": 249, "2": 349, "3": 449}, "foots-deodorizer": {"1": 249, "2": 349, "3": 449}, "fresh-breath": {"1": 199, "2": 299}, "mint-mouth": {"1": 199, "2": 299}, "acne-corps": {"1": 199, "2": 299}, "anti-douleur": {"1": 199, "2": 299}, "anti-friction": {"1": 199, "2": 299}, "pack-pack-fresh-360": {"1": 399, "2": 699}};
 
 export async function onRequestPost({ request, env }) {
   let b;
