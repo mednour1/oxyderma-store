@@ -29,9 +29,9 @@ PRODUCTS = {
   "deodorant": {
     "slug": "creme-deodorant",
     "name": "كريم مزيل العرق",
-    "fr": "Crème déodorante",
+    "fr": "Fraîcheur Repensée · Crème déodorante 50g",
     "tag": "حماية من العرق والريحة، وبشرة مرتاحة",
-    "img": ["cream-1.webp"],
+    "img": ["cream-real-1.webp", "cream-real-2.webp"],
     "intro": "كريم خفيف كيتشرب بالزربة، كيعاون يقلل العرق الزايد والريحة الخايبة وكيعطي إحساس فوري بالانتعاش. فيه مكونات مهدئة كتحمي البشرة من التهيج وكتخليها مرطبة ومرتاحة طول النهار. كيتستعمل تحت الباط، فاليدين ولا فالرجلين.",
     "benefits": [
       ("أقل عرق", "كيعاون يقلل العرق الزايد وينظم الغدد العرقية."),
@@ -52,9 +52,9 @@ PRODUCTS = {
   "anti-transpirant": {
     "slug": "gelules-anti-transpiration",
     "name": "كبسولات ضد التعرق",
-    "fr": "Complément anti-transpiration, 30 gélules",
+    "fr": "Transpiration Control · Complément alimentaire, 30 gélules",
     "tag": "مكمل غذائي كيعاون الجسم ينظم العرق",
-    "img": ["caps-1.webp"],
+    "img": ["caps-real-1.webp", "caps-real-2.webp"],
     "intro": "مكمل غذائي بمستخلصات طبيعية: الكلوروفيل، المريمية (السالمية) والأتاي الخضر، مع الزنك. مصاوب باش يعاون يقلل العرق الزايد والريحة ديال الجسم، ويعطيك إحساس بالراحة والانتعاش طول النهار.",
     "benefits": [
       ("أقل عرق", "كيعاون يقلل العرق الزايد من الداخل."),
@@ -75,9 +75,9 @@ PRODUCTS = {
   "fresh-breath": {
     "slug": "gouttes-haleine-fraiche",
     "name": "خلاصة طبيعية لنفس منعش",
-    "fr": "Extrait naturel haleine fraîche",
+    "fr": "Pureté & Fraîcheur · Solution naturelle pour l’haleine 50ml",
     "tag": "نفس منعش وثقة طول النهار",
-    "img": ["breath-2.webp", "breath-1.webp"],
+    "img": ["breath-real-2.webp", "breath-real-1.webp"],
     "intro": "خلاصة فيها النعناع وزيوت طبيعية مضادة للبكتيريا، كتعاون تنقي الفم وتحيد الريحة الخايبة. مع الاستعمال المنتظم كتعطيك نفس منعش وإحساس بالنظافة طول النهار.",
     "benefits": [
       ("نفس منعش", "كتعاون تحيد الريحة الخايبة ديال الفم."),
@@ -85,7 +85,7 @@ PRODUCTS = {
       ("نظافة وانتعاش", "إحساس بالنظافة طول النهار."),
       ("مكونات طبيعية", "نعناع وزيوت طبيعية."),
     ],
-    "ingredients": [],
+    "ingredients": [("زيوت أساسية ديال النعناع", ""), ("زيوت أساسية ديال الزعتر", "")],
     "how": ["تبع طريقة الاستعمال المكتوبة على العلبة.", "استعملها بانتظام باش تبان النتيجة."],
     "warnings": ["بعدها على الدراري الصغار.", "بعدها على العينين."],
     "storage": "",
@@ -180,7 +180,7 @@ PRODUCTS["pack-pack-fresh-360"] = {
     "name": "Pack Fresh 360°",
     "fr": "Pack Fresh 360° · Fraîcheur de la tête aux pieds",
     "tag": "فريش من الراس حتى الرجلين: الرجلين، العرق والفم فباك واحد",
-    "img": ["pack-fresh-360.webp", "spray-studio.webp", "cream-1.webp", "breath-1.webp"],
+    "img": ["pack-fresh-360-v2.webp", "spray-studio.webp", "cream-real-1.webp", "breath-real-2.webp"],
     "intro": "باك كيجمع تلاتة ديال المنتجات ديال Oxyderma ضد الريحة: البخاخ ديال الرجلين بالنعناع والزنك، الكريم مزيل العرق، والخلاصة الطبيعية لنفس منعش. باش تبقى فريش من الراس حتى الرجلين، بثمن أرخص من إلا شريتيهم بوحدهم.",
     "benefits": [
         ["بخاخ الرجلين 60ml", "كيعاون يحيد ريحة الرجلين ويحارب البكتيريا اللي كتسببها، بالنعناع والزنك."],

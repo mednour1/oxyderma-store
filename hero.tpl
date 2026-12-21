@@ -10,9 +10,9 @@
 <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
 <div class="core"></div><div class="scan"></div>
 <div class="trio">
-<figure class="p cream"><img src="img/hero-cream.webp" alt="" width="408" height="420"></figure>
+<figure class="p cream"><img src="img/hero-cream-v2.webp" alt="" width="490" height="420"></figure>
 <figure class="p spray"><img src="img/hero-spray-v2.webp" alt="" width="300" height="900"></figure>
-<figure class="p breath"><img src="img/hero-breath.webp" alt="" width="216" height="680"></figure>
+<figure class="p breath"><img src="img/hero-breath-v2.webp" alt="" width="257" height="780"></figure>
 </div>
 <div class="chip c1"><span class="hud">Fraîcheur</span>طول النهار</div>
 <div class="chip c2"><span class="hud">Pack Fresh 360°</span>الرجلين، العرق والفم</div>

@@ -262,3 +262,8 @@ footer .cp{grid-column:1/-1;border-top:1px solid var(--edge);padding-top:16px;fo
 .stage .trio .spray{left:38%;width:24%;bottom:8%;z-index:2}
 .stage .trio .cream{left:3.5%;width:32%;bottom:11%;z-index:2}
 .stage .trio .breath{left:64.5%;width:17%;bottom:10%;z-index:2}
+
+/* trio v4: real labels */
+.stage .trio .spray{left:39%;width:22%;bottom:8%}
+.stage .trio .cream{left:5.5%;width:31.5%;bottom:10%}
+.stage .trio .breath{left:63%;width:19%;bottom:9%}
