@@ -180,7 +180,7 @@ PRODUCTS["pack-pack-fresh-360"] = {
     "name": "Pack Fresh 360°",
     "fr": "Pack Fresh 360° · Fraîcheur de la tête aux pieds",
     "tag": "فريش من الراس حتى الرجلين: الرجلين، العرق والفم فباك واحد",
-    "img": ["pack-fresh-360-v2.webp", "spray-studio.webp", "cream-real-1.webp", "breath-real-2.webp"],
+    "img": ["pack-fresh-360-v3.webp", "spray-studio.webp", "cream-real-1.webp", "breath-real-2.webp"],
     "intro": "باك كيجمع تلاتة ديال المنتجات ديال Oxyderma ضد الريحة: البخاخ ديال الرجلين بالنعناع والزنك، الكريم مزيل العرق، والخلاصة الطبيعية لنفس منعش. باش تبقى فريش من الراس حتى الرجلين، بثمن أرخص من إلا شريتيهم بوحدهم.",
     "benefits": [
         ["بخاخ الرجلين 60ml", "كيعاون يحيد ريحة الرجلين ويحارب البكتيريا اللي كتسببها، بالنعناع والزنك."],
