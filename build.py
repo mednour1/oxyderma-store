@@ -321,6 +321,99 @@ def landing(sku="foots-deodorizer"):
 landing()
 print("landing page built")
 
+def landing_pack(sku="pack-pack-fresh-360"):
+    p = next(x for x in prods() if x["sku"] == sku)
+    pre = "../"
+    price = p["offers"][0]["price"]
+    singles = [x for x in prods() if x["sku"] in ("foots-deodorizer", "deodorant", "fresh-breath")]
+    total = sum(x["offers"][0]["price"] for x in singles)
+    h = head("Pack Fresh 360° — فريش من الراس حتى الرجلين | Oxyderma",
+             f"باك Oxyderma فيه بخاخ الرجلين، كريم مزيل العرق وخلاصة نفس منعش بـ{price} درهم. الدفع عند الاستلام والتوصيل مجاني.",
+             pre, f"/lp/{p['slug']}", p["img"][0], None, lp=True)
+    items = [("spray-studio.webp", "بخاخ مزيل لريحة الرجلين 60ml", "بالنعناع والزنك، كيعاون يحيد ريحة الرجلين ويحارب البكتيريا اللي كتسببها."),
+             ("cream-real-1.webp", "كريم مزيل العرق 50g", "Fraîcheur Repensée: حماية من العرق والريحة تحت الباط، فاليدين ولا فالرجلين."),
+             ("breath-real-3.webp", "خلاصة نفس منعش 50ml", "Pureté & Fraîcheur: بالزيوت الأساسية ديال النعناع والزعتر، لنفس فريش.")]
+    routine = [("cream-real-2.webp", "الصباح: الكريم", "طبقة رقيقة على بلاصة نقية وناشفة، مرة حتى جوج فالنهار."),
+               ("lp-foot.webp", "قبل الصباط: البخاخ", "بخ على رجليك وهوما نقيين وناشفين، وخليه ينشف قبل الصباط."),
+               ("breath-real-1.webp", "طول النهار: الخلاصة", "تبع طريقة الاستعمال المكتوبة على العلبة.")]
+    body = f"""
+<section class="hero lp-hero"><div class="wrap">
+<div>
+<span class="hud">Oxyderma · Pack Fresh 360°</span>
+<h1>فريش من الراس <span class="glow">حتى الرجلين</span></h1>
+<p class="lead">تلاتة ديال المنتجات ضد الريحة فباك واحد: الرجلين، العرق والفم. بثمن أرخص من إلا شريتيهم بوحدهم.</p>
+<div class="price-line"><b>{price} DH</b><span>· بلاصة <s>{total} درهم</s></span></div>
+<div class="acts"><a class="btn" href="#order">اطلب الباك · الدفع عند الاستلام</a></div>
+<div class="stats"><div><b>3</b><span>منتجات فباك واحد</span></div><div><b>{total - price} DH</b><span>كتوفر</span></div><div><b>0 DH</b><span>قبل الاستلام</span></div></div>
+</div>
+<div class="stage" aria-hidden="true">
+<div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+<div class="core"></div><div class="scan"></div>
+<div class="trio">
+<figure class="p cream"><img src="{pre}img/hero-cream-v2.webp" alt="" width="490" height="420"></figure>
+<figure class="p spray"><img src="{pre}img/hero-spray-v2.webp" alt="" width="300" height="900"></figure>
+<figure class="p breath"><img src="{pre}img/hero-breath-v2.webp" alt="" width="257" height="780"></figure>
+</div>
+<div class="chip c1"><span class="hud">Fraîcheur</span>طول النهار</div>
+<div class="chip c2"><span class="hud">Pack</span>3 منتجات</div>
+<div class="chip c3"><span class="hud">Livraison</span>مجاني · الدفع عند الاستلام</div>
+</div>
+</div></section>
+
+<section class="s"><div class="wrap">
+<span class="hud">Le problème</span><h2>الريحة ماشي غير فالرجلين</h2>
+<p style="color:#c4cbf2;max-width:720px">ريحة الرجلين ملي كتحيد الصباط، العرق والريحة تحت الباط فنهار طويل، وريحة الفم ملي كتهضر مع الناس. Pack Fresh 360° كيجمع ليك الحل ديال التلاتة فبلاصة وحدة.</p>
+</div></section>
+
+<section class="s"><div class="wrap">
+<span class="hud">Le pack</span><h2>شنو كاين فالباك؟</h2>
+<div class="pain">{"".join(f'<div class="reveal"><img src="{pre}img/{im}" alt="{E(a)}" loading="lazy" width="1080" height="1350"><span><i>0{i+1}</i><b>{E(a)}</b><p>{E(b)}</p></span></div>' for i,(im,a,b) in enumerate(items))}</div>
+</div></section>
+
+<section class="s"><div class="wrap split">
+<figure class="reveal"><img src="{pre}img/{p["img"][0]}" alt="{E(p["name"])}" loading="lazy" width="1080" height="1350" style="width:100%;height:auto;border-radius:22px"></figure>
+<div>
+<span class="hud">Le prix</span><h2>تلاتة منتجات بثمن واحد</h2>
+<div class="feat">{"".join(f'<div><span class="ic">{x["offers"][0]["price"]}</span><div><b>{E(x["name"])}</b><p>{x["offers"][0]["price"]} درهم بوحدو</p></div></div>' for x in singles)}</div>
+<p style="font-size:20px;margin-top:18px">بوحدهم: <s>{total} درهم</s> · فالباك: <b class="glow">{price} درهم</b></p>
+<div class="lab"><span>التوصيل مجاني</span><span>الدفع عند الاستلام</span><span>للرجال والعيالات</span></div>
+</div>
+</div></section>
+
+<section class="s"><div class="wrap">
+<span class="hud">Mode d’emploi</span><h2>الروتين ديالك كل نهار</h2>
+<div class="stepcards">{"".join(f'<div class="reveal"><img src="{pre}img/{im}" alt="{E(a)}" loading="lazy" width="1080" height="1350"><span><i>0{i+1}</i><b>{E(a)}</b><p>{E(b)}</p></span></div>' for i,(im,a,b) in enumerate(routine))}</div>
+<p style="text-align:center;margin-top:26px"><a class="btn" href="#order">بغيت الباك</a></p>
+</div></section>
+
+<section class="s" id="order-sec"><div class="wrap order-wrap">
+{order_form(p, "lp", f"Pack Fresh 360° بـ{price} درهم بلاصة {total}")}
+</div></section>
+
+<section class="s"><div class="wrap" style="max-width:820px">
+<span class="hud">Précautions</span><h2>احتياطات</h2>
+<ul style="color:#c4cbf2;line-height:2">{"".join(f"<li>{E(w)}</li>" for w in p["warnings"])}</ul>
+</div></section>
+
+<section class="s"><div class="wrap" style="max-width:820px">
+<span class="hud">Questions fréquentes</span><h2>أسئلة متكررة</h2>{faq_html(p["faq"] + FAQ_STORE[:3])}
+</div></section>
+
+<section class="final"><div class="wrap">
+<h2>فريش من الراس حتى الرجلين</h2>
+<p>الدفع عند الاستلام · التوصيل مجاني لجميع المدن</p>
+<a class="btn" href="#order">اطلب الباك</a>
+</div></section>
+
+<div class="sticky"><b></b><a class="btn" href="#order">اطلب دابا</a></div>
+{MODAL}
+"""
+    tail = f'<footer><div class="wrap"><div class="cp">© 2026 Oxyderma · Votre bien-être, notre priorité.</div></div></footer>\n<script>window.OXY_PAGE_SKU={json.dumps(sku)};window.OXY_BOT_MODE="lp"</script><script src="{pre}assets/app.js"></script>\n<script src="{pre}assets/bot-data.js"></script><script src="{pre}assets/bot.js?v={BOTV}" defer></script>\n</body></html>\n'
+    open(os.path.join(OUT, "lp", p["slug"] + ".html"), "w").write(h + body + tail)
+
+landing_pack()
+print("pack landing built")
+
 # ---------- Assistant bot data (from content.py + products.json only) ----------
 # Packs shown by the bot. Empty until the pack exists in Space Seller with its own SKU (see PLAN-pack.md).
 PACKS = [{"name": "Pack Fresh 360°", "tag": "فريش من الراس حتى الرجلين: الرجلين، العرق والفم فباك واحد، بثمن أرخص.",
