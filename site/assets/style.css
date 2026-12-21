@@ -275,3 +275,6 @@ footer .cp{grid-column:1/-1;border-top:1px solid var(--edge);padding-top:16px;fo
 /* trio v6: plastic spray a bit bigger */
 .stage .trio .spray{left:40%;width:25.5%;bottom:9%}
 .stage .trio .breath{left:67%;width:20.5%;bottom:14%}
+/* trio v7: spray clearly taller than the dropper */
+.stage .trio .spray{left:39.5%;width:27%;bottom:6%}
+.stage .trio .breath{left:68%;width:18%;bottom:13%}
