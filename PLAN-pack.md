@@ -18,3 +18,8 @@ Steps when it is ready:
 
 Also pending: months_per_unit per product (how long one unit lasts). When confirmed, set it in content.py
 and the bot's offer advisor switches to "شهر / شهرين / 3 شهور".
+
+# Later (after the first ad test)
+- Group-buy idea parked: not suited to COD (one delivery/call per member, cancellations, no refunds).
+- Options to revisit with real data: "اشري مع صاحبك" wording on 2-unit offers; referral code after delivery.
+- Ask Abdelkrim how Space Seller counts upsell.
