@@ -74,7 +74,7 @@ def visual(p, pre, cls=""):
     return f'<div class="ph {cls}"><div><img src="{pre}img/logo-white.png" alt=""><b>{E(p["name"])}</b><i>{E(p["fr"])}</i></div></div>'
 
 def card(p, pre):
-    badge = '<span class="badge">الأكثر طلبًا</span>' if p["landing"] else ""
+    badge = '<span class="badge">الأكثر طلبًا</span>' if p.get("badge", p["landing"]) else ""
     off = '<span>جوج بثمن أقل</span>' if len(p["offers"]) > 1 else ""
     return f"""<a class="card" href="/products/{p["slug"]}">
 <div class="pic">{visual(p, pre)}{badge}</div>
