@@ -121,7 +121,7 @@ def index():
 
 def order_form(p, source="store", title="اطلب دابا وخلص ملي يوصلك"):
     offers = p["offers"]
-    names = {1: "حبة وحدة", 2: "جوج حبات", 3: "تلاتة حبات"}
+    names = {1: "باك واحد", 2: "جوج باكات", 3: "تلاتة باكات"} if p["sku"].startswith("pack") else {1: "حبة وحدة", 2: "جوج حبات", 3: "تلاتة حبات"}
     default = 1 if len(offers) > 1 else 0
     oh = ""
     for i, o in enumerate(offers):
@@ -172,7 +172,7 @@ def product(p):
     pre = "../"
     url = f"/products/{p['slug']}"
     offers = p["offers"]
-    names = {1: "حبة وحدة", 2: "جوج حبات", 3: "تلاتة حبات"}
+    names = {1: "باك واحد", 2: "جوج باكات", 3: "تلاتة باكات"} if p["sku"].startswith("pack") else {1: "حبة وحدة", 2: "جوج حبات", 3: "تلاتة حبات"}
     default = 1 if len(offers) > 1 else 0
     oh = ""
     for i, o in enumerate(offers):
@@ -200,7 +200,7 @@ def product(p):
 <p class="fr hud">Oxyderma · {E(p["fr"])}</p>
 <h1>{E(p["name"])}</h1>
 <p class="tag">{E(p["tag"])}</p>
-<div class="price">{offers[0]["price"]} درهم <small>· حبة وحدة</small></div>
+<div class="price">{offers[0]["price"]} درهم <small>· {"باك فيه 3 منتجات" if p["sku"].startswith("pack") else "حبة وحدة"}</small></div>
 <p>{E(p["intro"])}</p>
 <ul class="pts">{"".join(f"<li>{E(x)}</li>" for x in pts)}</ul>
 
