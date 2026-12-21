@@ -267,3 +267,8 @@ footer .cp{grid-column:1/-1;border-top:1px solid var(--edge);padding-top:16px;fo
 .stage .trio .spray{left:39%;width:22%;bottom:8%}
 .stage .trio .cream{left:5.5%;width:31.5%;bottom:10%}
 .stage .trio .breath{left:63%;width:19%;bottom:9%}
+/* trio v5: bigger, natural proportions (spray 60ml / dropper 50ml / jar 50g) */
+.stage .trio{inset:4% 1% 12%}
+.stage .trio .cream{left:0;width:38.5%;bottom:16%}
+.stage .trio .spray{left:40%;width:23%;bottom:12%}
+.stage .trio .breath{left:64.5%;width:20.5%;bottom:14%}
